@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detroit: шиномонтаж, замена масла, ремонт тормозной системы и обслуживание автомобиля.">
+  <title>Detroit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sticky-nav" id="sticky-nav" aria-hidden="true">
+    <a class="brand sticky-brand" href="#top" aria-label="Detroit — на главную">
+      <span class="brand-mark">Detroit</span><img class="verification-icon" src="assets/verification-badge.webp" alt="Верифицировано">
+    </a>
+    <nav class="sticky-links" aria-label="Быстрая навигация">
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="sticky-phone" href="tel:+79179850606">+7 917 985 06 06</a>
+    <button class="sticky-call" type="button" data-modal>Позвонить</button>
+  </div>
+
+  <main class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Detroit — на главную">
+        <span class="brand-mark">Detroit</span><img class="verification-icon" src="assets/verification-badge.webp" alt="Верифицировано">
+      </a>
+      <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav" id="main-nav">
+        <a href="#services">Услуги</a>
+        <a href="#prices">Цены</a>
+          <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="schedule"><small>пн-вс</small><strong>10:00–22:00</strong></div>
+      <a class="phone" href="tel:+79179850606">+7 917 985 06 06</a>
+      <button class="btn btn-red top-call" data-modal>Заказать звонок</button>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="grid-lines" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">DETROIT / ЭКСПРЕСС-СЕРВИС</p>
+        <h1>КОМПЛЕКСНОЕ<br>ОБСЛУЖИВАНИЕ<br><em>ЗА 60 МИНУТ</em></h1>
+        <p class="hero-description">Экспресс-замена масла, ремонт тормозной системы,<br>заправка кондиционеров, шиномонтаж<br>и озонирование салона.<br>Запчасти в наличии!</p>
+        <div class="hero-actions">
+          <button class="btn btn-red" data-modal>Записаться сейчас</button>
+          <a class="btn btn-grey" href="#contacts">Запись на консультацию <span>›</span></a>
+        </div>
+        <p class="fineprint">*Время зависит от<br> количества выбранных работ</p>
+      </div>
+
+      <div class="hero-art" aria-label="Автомобильный двигатель">
+        <img class="engine-photo" src="assets/engine-user.webp" alt="Крупный план автомобильного двигателя">
+      </div>
+<div class="rating">
+        <div class="stars">★ <span>4,9</span></div>
+        <div class="rating-source"><img class="rating-logo" src="assets/yandex-good-place.png" alt="Яндекс" /> Хорошее место</div>
+      </div>
+    </section>
+
+    <section class="services section" id="services">
+      <div class="section-heading"><p class="eyebrow">УСЛУГИ СЕРВИСА</p></div>
+      <div class="service-grid">
+        <article class="service-card service-card--detailing">
+          <span class="service-number">Уход за авто</span>
+          <div class="service-card-copy"><h3>Детейлинг</h3><p>Полировка кузова<br>Химчистка салона<br>Защитные покрытия</p><a href="#prices">Все услуги <span>›</span></a></div>
+          <img src="assets/detailing.webp" alt="Профессиональный набор для детейлинга автомобиля">
+        </article>
+        <article class="service-card service-card--tires">
+          <span class="service-number">Колёса и диски</span>
+          <div class="service-card-copy"><h3>Шиномонтаж</h3><p>Монтаж и балансировка<br>Ремонт проколов<br>Сезонная замена шин</p><a href="#prices">Все услуги <span>›</span></a></div>
+          <img src="assets/tire-service.webp" alt="Современный станок для шиномонтажа с колесом">
+        </article>
+        <article class="service-card service-card--welding">
+          <span class="service-number">Ремонт деталей</span>
+          <div class="service-card-copy"><h3>Сварочные работы</h3><p>Сварка металлических деталей<br>Ремонт и восстановление<br>Работа с прочными соединениями</p><a href="#prices">Все услуги <span>›</span></a></div>
+          <img src="assets/welding.webp" alt="Мастер выполняет сварочные работы">
+        </article>
+      </div>
+    </section>
+
+    <section class="price-section section" id="prices">
+      <div class="price-heading">
+        <p class="eyebrow">ПРАЙС-ЛИСТ</p>
+        <h2>Стоимость работ и услуг</h2>
+        <p>Выберите направление — покажем список работ и стоимость. Итоговую цену подтвердим до начала обслуживания.</p>
+      </div>
+      <div class="price-tabs" role="tablist" aria-label="Категории услуг">
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="to" aria-controls="price-list-panel" aria-expanded="false">Техническое обслуживание (ТО)</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="tires" aria-controls="price-list-panel" aria-expanded="false">Шиномонтаж и хранение</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="ac" aria-controls="price-list-panel" aria-expanded="false">Обслуживание автокондиционеров</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="wash" aria-controls="price-list-panel" aria-expanded="false">Автомойка и детейлинг</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="welding" aria-controls="price-list-panel" aria-expanded="false">Сварочные работы</button>
+      </div>
+      <div class="price-list" id="price-list-panel" aria-live="polite" hidden>
+        <div class="price-list-heading"><span>Наименование работы</span><span>Стоимость</span></div>
+        <div class="price-items" id="price-items"></div>
+      </div>
+      <div class="price-action"><button class="btn btn-red" data-modal>Уточнить стоимость и записаться</button></div>
+    </section>
+
+    <section class="callback-banner section" id="callback-request" aria-label="Запись на сервис">
+      <div class="callback-copy">
+        
+        <h2>Перезвоним за 10 минут — запись подтвердим</h2>
+        <p>Укажите номер, и мы свяжемся с вами</p>
+      </div>
+      <img class="callback-product" src="assets/battery-callback.webp" alt="Автомобильный аккумулятор">
+      <form class="callback-banner-form" id="inline-callback-form">
+        <label class="visually-hidden" for="inline-phone">Ваш номер телефона</label>
+        <input id="inline-phone" name="phone" type="tel" placeholder="Ваш номер телефона" required>
+        <label class="visually-hidden" for="inline-question">Ваш вопрос</label>
+        <select id="inline-question" name="question" required>
+          <option value="" selected disabled>Ваш вопрос</option>
+          <option>Записаться на обслуживание</option>
+          <option>Узнать стоимость работ</option>
+          <option>Задать вопрос мастеру</option>
+        </select>
+        <label class="consent-line"><input type="checkbox" required><span>Я даю согласие на обработку своих персональных данных и подтверждаю, что ознакомлен с политикой обработки персональных данных</span></label>
+        <button type="submit">Записаться на сервис</button>
+        <p class="callback-form-success" hidden>Спасибо! Мы скоро свяжемся с вами.</p>
+      </form>
+    </section>
+
+    <section class="express-service" id="express-service" aria-labelledby="express-service-title">
+      <div class="express-service-image">
+        <img src="assets/express-service-car.webp" alt="Серебристый автомобиль в студии с профессиональным освещением">
+      </div>
+      <div class="express-service-content">
+        <div class="express-service-copy">
+          <p class="eyebrow">DETROIT / ЭКСПРЕСС-СЕРВИС</p>
+          <h2 id="express-service-title">ОБ ЭКСПРЕСС-СЕРВИСЕ<br>И ТЕХОБСЛУЖИВАНИИ</h2>
+          <p>Время — самый ценный ресурс в современном ритме жизни. Долгие ожидания автомобиля из-за планового сервиса нарушают планы и доставляют максимум дискомфорта.</p>
+          <p>Поэтому наш экспресс-сервис выстроен так, чтобы вернуть вашу машину на дорогу максимально быстро. Мы оперативно проводим регламентное ТО, аппаратную замену тормозной жидкости и обновление масел в двигателе и трансмиссии (АКПП, МКПП) по строгим технологическим картам.</p>
+          <p>В рамках одного короткого визита вы закрываете все базовые потребности автомобиля: от быстрого шиномонтажа и обслуживания кондиционеров до точной компьютерной диагностики и мойки.</p>
+          <button class="express-service-button" type="button" data-modal>Задать вопрос мастеру <span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-section" id="contacts">
+      <div class="location-inner">
+        <div class="location-heading">
+          <p>Не нашли что искали? Свяжитесь с<br>нами удобным для Вас способом!</p>
+          <div class="location-contacts"><a href="tel:+79179850606">+7 917 985 06 06</a></div>
+          <button class="location-book" type="button" data-modal>Записаться</button>
+          <a class="location-max" href="https://max.ru/" target="_blank" rel="noopener">Написать в MAX <span>›</span></a>
+        </div>
+        <div class="location-grid">
+          <div class="address-card">
+            <h3>Detroit</h3>
+            <div class="address-line"><span class="address-icon">⌖</span><p>ул. Лесная Республика, 2Д/123,<br>Саратов</p></div>
+            <div class="address-line"><span class="address-icon">◷</span><p>пн-вс:<br>с 10:00 до 22:00</p></div>
+            <a class="route-link" href="https://yandex.ru/maps/?rtext=~51.571072,45.968333&rtt=auto" target="_blank" rel="noopener">Построить маршрут <span>➤</span></a>
+          </div>
+          <div class="location-map" aria-label="Карта расположения Detroit в Саратове"><iframe title="Detroit на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?ll=45.968333%2C51.571072&z=19.2&pt=45.968333%2C51.571072,pm2rdm" allowfullscreen loading="lazy"></iframe><a href="https://yandex.ru/maps/org/detroit/65903624092/?ll=45.968333%2C51.571072&z=19.2" target="_blank" rel="noopener" class="map-open">⌖ Открыть Яндекс Карты</a></div>
+        </div>
+      </div>
+      <footer class="location-footer">
+        <div class="footer-topline">
+          <a class="location-logo" href="#top"><span>Detroit</span></a>
+        </div>
+        <div class="footer-actionline">
+          <span class="footer-spacer" aria-hidden="true"></span>
+          <div class="footer-actions">
+            <button class="footer-book" type="button" data-modal>Записаться сейчас</button>
+            <button class="footer-consult" type="button" data-modal>Запись на консультацию <span aria-hidden="true">›</span></button>
+          </div>
+          <span class="footer-legal">Правовая информация</span>
+        </div>
+        <p class="footer-disclaimer">Информация, размещённая на сайте, носит исключительно рекламно-информационный характер и не является публичной офертой, определяемой положениями статьи 437 Гражданского кодекса Российской Федерации.</p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="modal" id="callback-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <form class="modal-dialog" id="callback-form">
+      <button type="button" class="modal-close" aria-label="Закрыть" data-close>×</button>
+      <p class="eyebrow">ОБРАТНЫЙ ЗВОНОК</p><h2>Оставьте заявку</h2>
+      <label>Ваше имя<input name="name" type="text" placeholder="Как к вам обращаться" required></label>
+      <label>Телефон<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></label>
+      <button class="btn btn-red" type="submit">Отправить заявку</button>
+      <p class="form-note">Демо-форма: подключите отправку к своей CRM или Telegram.</p>
+      <p class="success-message" hidden>Спасибо! Заявка заполнена. Подключите обработчик формы для отправки.</p>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
