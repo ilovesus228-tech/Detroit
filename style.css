@@ -1844,3 +1844,73 @@ footer { margin-top: 0 !important; border-radius: 0 !important; box-shadow: none
   .price-tabs { grid-template-columns:1fr !important; }
   .price-tab { min-height:48px; text-align:left; padding-left:14px; }
 }
+
+
+/* v13: consistent mobile typography, in-flow motor and a branded entrance. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, input, select, textarea { font-family: inherit; }
+.detroit-intro {
+  display:none; position:fixed; inset:0; z-index:9999; overflow:hidden;
+  background:#202123; color:#f0f1f3; pointer-events:none;
+}
+.intro-playing .detroit-intro {
+  display:grid; place-items:center; pointer-events:auto;
+  animation:detroit-cover-exit .85s cubic-bezier(.76,0,.24,1) 1.65s both;
+}
+.detroit-intro::before {
+  content:""; position:absolute; inset:0; opacity:.35;
+  background: linear-gradient(110deg, transparent 49.8%, #ffffff12 50%, transparent 50.2%),
+    radial-gradient(ellipse at 50% 80%, #b51e2b33, transparent 65%);
+}
+.detroit-intro__stage { position:relative; width:min(84vw,950px); text-align:center; }
+.detroit-intro__word {
+  display:flex; align-items:center; justify-content:center; gap:0;
+  font-size:clamp(64px,18vw,220px); font-weight:800; letter-spacing:-.085em;
+  line-height:1.04; white-space:nowrap; padding:0 .09em .08em 0;
+}
+.detroit-intro__word span { display:block; overflow:hidden; padding:0 .025em .1em; margin:0 -.025em -.1em; }
+.detroit-intro__word b {
+  display:block; font-weight:inherit; transform:translateY(112%) skewY(8deg); opacity:0;
+  animation:detroit-letter .78s cubic-bezier(.18,.88,.25,1) both;
+  animation-delay:calc(.12s + var(--i) * .075s);
+}
+.detroit-intro__line {
+  position:absolute; bottom:-12px; left:12%; width:76%; height:3px;
+  border-radius:2px; background:var(--red); transform-origin:left center;
+  animation:detroit-line .75s cubic-bezier(.22,.7,.25,1) .38s both;
+}
+.intro-playing .site-shell { animation:detroit-site-in .85s cubic-bezier(.22,.7,.25,1) 1.6s both; }
+.intro-playing .engine-photo { animation-delay:1.35s; }
+@keyframes detroit-letter { to { transform:translateY(0) skewY(0); opacity:1; } }
+@keyframes detroit-line { from { transform:scaleX(0); opacity:0; } to { transform:scaleX(1); opacity:1; } }
+@keyframes detroit-cover-exit { from { transform:translateY(0); opacity:1; visibility:visible; } to { transform:translateY(-105%); opacity:1; visibility:hidden; pointer-events:none; } }
+@keyframes detroit-site-in { from { opacity:.4; transform:translateY(24px); } to { opacity:1; transform:none; } }
+@media (max-width:700px) {
+  .hero { display:flex; flex-direction:column; min-height:0; }
+  .hero-copy { width:100%; padding:38px 20px 0; }
+  .hero h1 { width:100%; max-width:none; font-size:clamp(24px,7.25vw,43px); letter-spacing:-.035em; line-height:1.16; overflow-wrap:normal; }
+  .hero-description { width:100%; max-width:460px; font-size:15px; line-height:1.5; overflow-wrap:normal; }
+  .hero-description br { display:none; }
+  .hero-actions { max-width:100%; }
+  .hero-actions .btn { font-size:14px !important; white-space:normal; }
+  .fineprint { top:0; margin-bottom:0; }
+  .hero-art { position:relative; flex:none; inset:auto; width:100%; height:clamp(280px,86vw,440px); margin-top:4px; }
+  .hero-art .engine-photo { display:block; position:absolute; inset:0; width:100%; height:100%; max-width:100%; transform:none; object-fit:contain; object-position:center bottom; opacity:1; }
+  .rating { transform-origin:left bottom; z-index:3; }
+  .price-tab { font-size:12px; overflow-wrap:break-word; }
+  .price-row { font-size:13px; }
+  .price-row strong { font-size:13px; }
+  .callback-copy p, .express-service-copy p:not(.eyebrow), .service-card p { font-size:14px !important; line-height:1.5; }
+  .callback-banner-form > input, .callback-banner-form > select, .modal-dialog input { font-size:16px; }
+  .detroit-intro__line { height:2px; bottom:-8px; }
+}
+@media (max-width:380px) {
+  .hero-copy { padding-left:16px; padding-right:16px; }
+  .hero h1 { font-size:clamp(23px,7.4vw,29px); }
+  .hero-art { height:clamp(260px,86vw,325px); }
+  .detroit-intro__word { font-size:clamp(50px,18vw,70px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .detroit-intro { display:none !important; }
+  .intro-playing .site-shell { animation:none; }
+}

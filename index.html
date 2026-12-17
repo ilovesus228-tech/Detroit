@@ -11,6 +11,13 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="detroit-intro" id="detroit-intro" aria-hidden="true">
+    <div class="detroit-intro__stage">
+      <div class="detroit-intro__word" aria-hidden="true"><span style="--i:0"><b>D</b></span><span style="--i:1"><b>e</b></span><span style="--i:2"><b>t</b></span><span style="--i:3"><b>r</b></span><span style="--i:4"><b>o</b></span><span style="--i:5"><b>i</b></span><span style="--i:6"><b>t</b></span></div>
+      <div class="detroit-intro__line"></div>
+    </div>
+  </div>
+  <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-playing');</script>
   <div class="sticky-nav" id="sticky-nav" aria-hidden="true">
     <a class="brand sticky-brand" href="#top" aria-label="Detroit — на главную">
       <span class="brand-mark">Detroit</span><img class="verification-icon" src="assets/verification-badge.webp" alt="Верифицировано">
@@ -54,7 +61,7 @@
       </div>
 
       <div class="hero-art" aria-label="Автомобильный двигатель">
-        <img class="engine-photo" src="assets/engine-user.webp" alt="Крупный план автомобильного двигателя">
+        <img class="engine-photo" src="assets/engine-user.webp" fetchpriority="high" decoding="async" alt="Крупный план автомобильного двигателя">
       </div>
 <div class="rating">
         <div class="stars">★ <span>4,9</span></div>

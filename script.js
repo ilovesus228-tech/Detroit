@@ -160,3 +160,19 @@ inlinePhone?.addEventListener('input', () => {
   const digits = inlinePhone.value.replace(/\D/g, '').slice(0, 11);
   inlinePhone.value = digits ? '+' + digits : '';
 });
+
+
+// Release the branded intro even if external assets fail to load.
+(() => {
+  const intro = document.getElementById('detroit-intro');
+  if (!intro || !document.documentElement.classList.contains('intro-playing')) return;
+  const finish = () => {
+    document.documentElement.classList.remove('intro-playing');
+    intro.remove();
+  };
+  intro.addEventListener('animationend', event => {
+    if (event.target === intro && event.animationName === 'detroit-cover-exit') finish();
+  });
+  window.setTimeout(finish, 2800);
+  window.addEventListener('pageshow', event => { if (event.persisted) finish(); });
+})();
