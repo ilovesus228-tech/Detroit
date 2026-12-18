@@ -5,10 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Detroit: шиномонтаж, замена масла, ремонт тормозной системы и обслуживание автомобиля.">
   <title>Detroit</title>
+  <style>html.startup-lock,html.startup-lock body{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important}</style>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      // A reload always starts at the top, even if the previous URL had a section hash.
+      const nav = performance.getEntriesByType?.('navigation')?.[0];
+      const isReload = nav ? nav.type === 'reload' : performance.navigation?.type === 1;
+      window.detroitForceTop = Boolean(isReload);
+      if (isReload) {
+        try {
+          history.scrollRestoration = 'manual';
+          if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+        } catch (_) {}
+        window.scrollTo({top:0,left:0,behavior:'instant'});
+        document.addEventListener('DOMContentLoaded', () => window.scrollTo({top:0,left:0,behavior:'instant'}), {once:true});
+      }
+      root.classList.add('startup-lock');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro-playing');
+      // Fail open even if either downloaded script never runs.
+      window.detroitStartupSafety = setTimeout(() => {
+        root.classList.remove('startup-lock','intro-playing','startup-ready','motion-enabled','hero-entered');
+        document.querySelectorAll('[data-startup-inert]').forEach(el => {el.inert=false;el.removeAttribute('data-startup-inert');});
+        document.getElementById('detroit-intro')?.remove();
+        if (window.detroitForceTop) window.scrollTo({top:0,left:0,behavior:'instant'});
+      }, 13500);
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <div class="detroit-intro" id="detroit-intro" aria-hidden="true">
@@ -17,7 +45,7 @@
       <div class="detroit-intro__line"></div>
     </div>
   </div>
-  <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-playing');</script>
+
   <div class="sticky-nav" id="sticky-nav" aria-hidden="true">
     <a class="brand sticky-brand" href="#top" aria-label="Detroit — на главную">
       <span class="brand-mark">Detroit</span><img class="verification-icon" src="assets/verification-badge.webp" alt="Верифицировано">
@@ -32,6 +60,7 @@
   </div>
 
   <main class="site-shell">
+    <div class="hero-stage">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Detroit — на главную">
         <span class="brand-mark">Detroit</span><img class="verification-icon" src="assets/verification-badge.webp" alt="Верифицировано">
@@ -51,7 +80,7 @@
       <div class="grid-lines" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow">DETROIT / ЭКСПРЕСС-СЕРВИС</p>
-        <h1>КОМПЛЕКСНОЕ<br>ОБСЛУЖИВАНИЕ<br><em>ЗА 60 МИНУТ</em></h1>
+        <h1><span class="hero-motion-line">КОМПЛЕКСНОЕ</span><br><span class="hero-motion-line">ОБСЛУЖИВАНИЕ</span><br><span class="hero-motion-line"><em>ЗА 60 МИНУТ</em></span></h1>
         <p class="hero-description">Экспресс-замена масла, ремонт тормозной системы,<br>заправка кондиционеров, шиномонтаж<br>и озонирование салона.<br>Запчасти в наличии!</p>
         <div class="hero-actions">
           <button class="btn btn-red" data-modal>Записаться сейчас</button>
@@ -68,6 +97,8 @@
         <div class="rating-source"><img class="rating-logo" src="assets/yandex-good-place.png" alt="Яндекс" /> Хорошее место</div>
       </div>
     </section>
+
+    </div>
 
     <section class="services section" id="services">
       <div class="section-heading"><p class="eyebrow">УСЛУГИ СЕРВИСА</p></div>
@@ -162,9 +193,9 @@
             <h3>Detroit</h3>
             <div class="address-line"><span class="address-icon">⌖</span><p>ул. Лесная Республика, 2Д/123,<br>Саратов</p></div>
             <div class="address-line"><span class="address-icon">◷</span><p>пн-вс:<br>с 10:00 до 22:00</p></div>
-            <a class="route-link" href="https://yandex.ru/maps/?rtext=~51.571072,45.968333&rtt=auto" target="_blank" rel="noopener">Построить маршрут <span>➤</span></a>
+            <a class="route-link" href="https://yandex.ru/maps/?rtext=~51.571038,45.968231&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут <span>➤</span></a>
           </div>
-          <div class="location-map" aria-label="Карта расположения Detroit в Саратове"><iframe title="Detroit на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?ll=45.968333%2C51.571072&z=19.2&pt=45.968333%2C51.571072,pm2rdm" allowfullscreen loading="lazy"></iframe><a href="https://yandex.ru/maps/org/detroit/65903624092/?ll=45.968333%2C51.571072&z=19.2" target="_blank" rel="noopener" class="map-open">⌖ Открыть Яндекс Карты</a></div>
+          <div class="location-map" aria-label="Карта расположения Detroit в Саратове"><iframe title="Detroit на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?z=18&amp;ol=biz&amp;oid=65903624092" allowfullscreen loading="lazy"></iframe><a href="https://yandex.ru/maps/org/detroit/65903624092/" target="_blank" rel="noopener" class="map-open">⌖ Detroit на Яндекс Картах</a></div>
         </div>
       </div>
       <footer class="location-footer">
@@ -196,6 +227,7 @@
       <p class="success-message" hidden>Спасибо! Заявка заполнена. Подключите обработчик формы для отправки.</p>
     </form>
   </div>
-  <script src="script.js"></script>
+  <script src="script.js?v=20"></script>
+  <script src="motion.js?v=20"></script>
 </body>
 </html>
