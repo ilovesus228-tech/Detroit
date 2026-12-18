@@ -79,43 +79,23 @@ document.getElementById('callback-form')?.addEventListener('submit', event => {
   const pricePanel = list.closest('.price-list');
   if (!pricePanel) return;
 
-  // Демонстрационные цены для макета. Перед публикацией замените их на прайс сервиса.
-  const prices = {
-    to: [
-      ['Комплексное техническое обслуживание', 'от 2 500 ₽'],
-      ['Замена моторного масла', 'от 800 ₽'],
-      ['Замена масляного фильтра', 'от 300 ₽'],
-      ['Замена воздушного фильтра', 'от 400 ₽'],
-      ['Замена салонного фильтра', 'от 500 ₽'],
-      ['Замена тормозной жидкости', 'от 1 200 ₽']
-    ],
-    tires: [
-      ['Снятие и установка четырёх колёс', 'от 1 200 ₽'],
-      ['Монтаж и демонтаж комплекта шин', 'от 2 400 ₽'],
-      ['Балансировка четырёх колёс', 'от 1 600 ₽'],
-      ['Ремонт прокола', 'от 500 ₽'],
-      ['Сезонное хранение комплекта шин', 'от 3 500 ₽']
-    ],
-    ac: [
-      ['Диагностика автокондиционера', 'от 1 000 ₽'],
-      ['Заправка автокондиционера', 'от 2 500 ₽'],
-      ['Дозаправка системы кондиционирования', 'от 1 800 ₽'],
-      ['Проверка герметичности системы', 'от 1 500 ₽'],
-      ['Антибактериальная обработка', 'от 1 200 ₽']
-    ],
-    wash: [
-      ['Комплексная мойка автомобиля', 'от 1 500 ₽'],
-      ['Химчистка салона', 'от 8 000 ₽'],
-      ['Полировка кузова', 'от 12 000 ₽'],
-      ['Нанесение защитного покрытия', 'от 6 000 ₽']
-    ],
-    welding: [
-      ['Локальные сварочные работы', 'от 1 500 ₽'],
-      ['Сварка и ремонт кронштейнов', 'от 2 000 ₽'],
-      ['Ремонт элементов выхлопной системы', 'от 2 500 ₽'],
-      ['Восстановление металлических элементов', 'от 3 000 ₽']
-    ]
-  };
+  // Прайс Detroit, предоставленный заказчиком.
+  const catalog = [
+    ['to', 'Автосервис, СТО, ремонт авто', '1 000 ₽', 'Автосервис · 1 шт.'],
+    ['wash', 'Двухфазная комплексная мойка', '1 600 ₽', 'Мойка · 1 шт.', 'Влажная чистка салона, уборка пылесосом, удаление загрязнений со стёкол передней полусферы.'],
+    ['underbody', 'Мойка днища автомобиля на подъёмнике', '2 000 ₽', 'Мойка днища · 1 шт.', 'Мойка днища, рамы и колёсных арок, удаление дорожных реагентов.'],
+    ['underbody', 'Обработка днища автомобиля от коррозии', '5 000 ₽', 'Обработка днища с мойкой · 1 шт.'],
+    ['detailing', 'Полировка кузова', '10 000 ₽', 'Полировка · 1 шт.'],
+    ['detailing', 'Полировка фар (2 шт.)', '3 000 ₽', 'Полировка · 2 шт.', 'Цена от 2 000 ₽, уточняется после осмотра фар.'],
+    ['detailing', 'Тонировка автомобиля', 'от 1 000 ₽', 'Тонировка · 1 шт.'],
+    ['wash', 'Трёхфазная комплексная мойка', '2 200 ₽', 'Мойка · 1 шт.', 'Влажная чистка салона, уборка пылесосом, очистка всех стёкол, нанесение кварца, чернение резины.'],
+    ['audio', 'Установка автозвука, автоэлектрик', '1 000 ₽', 'Автозвук · 1 шт.'],
+    ['tires', 'Шиномонтаж R12–R22', '1 000 ₽', 'Шиномонтаж', 'Размеры: R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22.']
+  ];
+  const prices = Object.fromEntries(tabs.map(tab => {
+    const key = tab.dataset.priceCategory;
+    return [key, catalog.filter(item => key === 'all' || item[0] === key)];
+  }));
 
   const render = key => {
     const selectedPrices = prices[key];
@@ -124,13 +104,22 @@ document.getElementById('callback-form')?.addEventListener('submit', event => {
     const wasOpen = !pricePanel.hidden && pricePanel.classList.contains('is-open');
     pricePanel.classList.remove('is-updating');
 
-    list.replaceChildren(...selectedPrices.map(([name, cost], index) => {
+    list.replaceChildren(...selectedPrices.map(([category, name, cost, meta, description], index) => {
       const row = document.createElement('div');
       row.className = 'price-row';
       row.style.setProperty('--row-index', index);
 
-      const label = document.createElement('span');
-      label.textContent = name;
+      const label = document.createElement('div');
+      label.className = 'price-detail';
+      const title = document.createElement('span');
+      title.className = 'price-name'; title.textContent = name;
+      const info = document.createElement('small');
+      info.className = 'price-meta'; info.textContent = meta;
+      label.append(title, info);
+      if (description) {
+        const desc = document.createElement('p');
+        desc.className = 'price-description'; desc.textContent = description; label.append(desc);
+      }
       const value = document.createElement('strong');
       value.textContent = cost;
 
@@ -166,9 +155,9 @@ document.getElementById('callback-form')?.addEventListener('submit', event => {
       tabs[next].focus(); render(tabs[next].dataset.priceCategory);
     });
   });
-  const cardCategories={detailing:'wash',tires:'tires',welding:'welding'};
+  const cardCategories={detailing:'all',tires:'tires',repair:'all'};
   Object.entries(cardCategories).forEach(([card,key])=>document.querySelector('.service-card--'+card+' a')?.addEventListener('click',()=>render(key)));
-  render('to');
+  render('all');
 })();
 
 

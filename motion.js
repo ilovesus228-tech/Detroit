@@ -37,7 +37,7 @@
   const showAll=()=>{observer?.disconnect();elements.forEach(reveal);root.classList.remove('motion-enabled');finish()};
   try{
     if(!reduced.matches&&'IntersectionObserver' in window){
-      const groups=['.services .section-heading','.service-grid>.service-card','.price-heading','.price-tab','.price-action','.callback-copy','.callback-product','.callback-banner-form','.express-service-image','.express-service-copy>*','.location-heading>*','.location-grid>*','.footer-topline','.footer-actionline','.footer-disclaimer'];
+      const groups=['.services .section-heading','.service-grid>.service-card','.price-heading','.price-tab','.price-action','.callback-copy','.callback-product','.callback-banner-form','.express-service-image','.express-service-copy>*','.reviews-copy>*','.reviews-widget','.location-heading>*','.location-grid>*','.footer-topline','.footer-actionline','.footer-disclaimer'];
       for(const selector of groups){
         document.querySelectorAll(selector).forEach((el,i)=>{
           if(elements.has(el))return;

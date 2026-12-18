@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Detroit: шиномонтаж, замена масла, ремонт тормозной системы и обслуживание автомобиля.">
   <title>Detroit</title>
-  <meta name="detroit-release" content="32cdd18d79f0f1b3b1bd">
+  <meta name="detroit-release" content="a32b7402e41baded3993">
   <link rel="canonical" href="https://ilovesus228-tech.github.io/Detroit/">
   <style>html.startup-lock,html.startup-lock body{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important}</style>
   <script>
@@ -89,7 +89,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero-detroit.jpg?v=e776f160e4ca5515" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=38521318e4841eb8">
+  <link rel="stylesheet" href="style.css?v=786f2fb2d06f1d5f">
 </head>
 <body>
 
@@ -100,7 +100,8 @@
     <nav class="sticky-links" aria-label="Быстрая навигация">
       <a href="#services">Услуги</a>
       <a href="#prices">Цены</a>
-      <a href="#contacts">Контакты</a>
+      <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
     </nav>
     <a class="sticky-phone" href="tel:+79179850606">+7 917 985 06 06</a>
     <a class="sticky-call" href="tel:+79179850606">Позвонить</a>
@@ -116,7 +117,8 @@
       <nav class="nav" id="main-nav">
         <a href="#services">Услуги</a>
         <a href="#prices">Цены</a>
-          <a href="#contacts">Контакты</a>
+          <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
       </nav>
       <div class="schedule"><small>пн-вс</small><strong>10:00–22:00</strong></div>
       <a class="phone" href="tel:+79179850606">+7 917 985 06 06</a>
@@ -131,7 +133,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="live-dot"></span> Автосервис · Саратов</p>
         <h1>Сервис без<br>лишних<br><em>ожиданий.</em></h1>
-        <p class="hero-description"><strong>Комплексное обслуживание за 60 минут*</strong><br>Замена масла, тормозная система, кондиционеры, шиномонтаж и уход за автомобилем.</p>
+        <p class="hero-description"><strong>Комплексное обслуживание за 60 минут*</strong><br>Ремонт авто, шиномонтаж, комплексная мойка, полировка и защита кузова.</p>
         <div class="hero-actions">
           <button class="btn btn-red" data-modal>Записаться на сервис</button>
           <a class="btn btn-grey" href="#prices">Посмотреть цены <span>↓</span></a>
@@ -139,9 +141,9 @@
         <p class="fineprint">*Время зависит от количества выбранных работ.</p>
       </div>
       <div class="hero-bottom">
-        <div class="rating">
-          <span class="rating-star" aria-hidden="true">★</span><strong>4,9</strong><span>Хорошее место<br><small>Яндекс Карты</small></span>
-        </div>
+        <a class="rating rating-link" href="#reviews">
+          <span class="rating-star" aria-hidden="true">★</span><span><b>Отзывы клиентов</b><br><small>Яндекс Карты</small></span>
+        </a>
         <div class="hero-hours"><span class="live-dot"></span><span>Ежедневно<br><b>10:00 — 22:00</b></span></div>
         <a class="hero-scroll" href="#services">К услугам <span>↓</span></a>
       </div>
@@ -154,18 +156,18 @@
       <div class="service-grid">
         <article class="service-card service-card--detailing">
           <span class="service-number">Уход за авто</span>
-          <div class="service-card-copy"><h3>Детейлинг</h3><p>Полировка кузова<br>Химчистка салона<br>Защитные покрытия</p><a href="#prices">Все услуги <span>›</span></a></div>
+          <div class="service-card-copy"><h3>Мойка и детейлинг</h3><p>Двух- и трёхфазная мойка<br>Полировка кузова и фар<br>Тонировка автомобиля</p><a href="#prices">Все услуги <span>›</span></a></div>
           <img fetchpriority="low" decoding="sync" src="assets/premium-detailing.jpg?v=26678eba2dc0df97" alt="Мастер полирует кузов автомобиля">
         </article>
         <article class="service-card service-card--tires">
           <span class="service-number">Колёса и диски</span>
-          <div class="service-card-copy"><h3>Шиномонтаж</h3><p>Монтаж и балансировка<br>Ремонт проколов<br>Сезонная замена шин</p><a href="#prices">Все услуги <span>›</span></a></div>
+          <div class="service-card-copy"><h3>Шиномонтаж</h3><p>Шиномонтаж<br>Размеры колёс R12–R22<br>Стоимость — 1 000 ₽</p><a href="#prices">Все услуги <span>›</span></a></div>
           <img fetchpriority="low" decoding="sync" src="assets/premium-tires.jpg?v=0c44a9dbd9225954" alt="Шина и диск на шиномонтажном станке">
         </article>
-        <article class="service-card service-card--welding">
-          <span class="service-number">Ремонт деталей</span>
-          <div class="service-card-copy"><h3>Сварочные работы</h3><p>Сварка металлических деталей<br>Ремонт и восстановление<br>Работа с прочными соединениями</p><a href="#prices">Все услуги <span>›</span></a></div>
-          <img fetchpriority="low" decoding="sync" src="assets/premium-welding.jpg?v=1cb21053a75a97d7" alt="Мастер сваривает металлическую автомобильную деталь">
+        <article class="service-card service-card--repair">
+          <span class="service-number">СТО и автоэлектрика</span>
+          <div class="service-card-copy"><h3>Автосервис</h3><p>Ремонт автомобилей<br>Автоэлектрика и автозвук<br>Обработка днища от коррозии</p><a href="#prices">Все услуги <span>›</span></a></div>
+          <img fetchpriority="low" decoding="sync" src="assets/premium-service.jpg?v=11f3f205e315168e" alt="Мастер осматривает двигатель автомобиля">
         </article>
       </div>
     </section>
@@ -174,14 +176,16 @@
       <div class="price-heading">
         <p class="eyebrow">ПРАЙС-ЛИСТ</p>
         <h2>Стоимость работ и услуг</h2>
-        <p>Выберите направление — покажем список работ и стоимость. Итоговую цену подтвердим до начала обслуживания.</p>
+        <p>Выберите направление или посмотрите весь список услуг. Итоговую цену подтвердим до начала обслуживания.</p>
       </div>
       <div class="price-tabs" role="tablist" aria-label="Категории услуг">
-        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="to" aria-controls="price-list-panel" aria-expanded="false">Техническое обслуживание (ТО)</button>
-        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="tires" aria-controls="price-list-panel" aria-expanded="false">Шиномонтаж и хранение</button>
-        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="ac" aria-controls="price-list-panel" aria-expanded="false">Обслуживание автокондиционеров</button>
-        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="wash" aria-controls="price-list-panel" aria-expanded="false">Автомойка и детейлинг</button>
-        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="welding" aria-controls="price-list-panel" aria-expanded="false">Сварочные работы</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="all" aria-controls="price-list-panel" aria-expanded="false">Все услуги</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="to" aria-controls="price-list-panel" aria-expanded="false">Автосервис и СТО</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="wash" aria-controls="price-list-panel" aria-expanded="false">Комплексная мойка</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="underbody" aria-controls="price-list-panel" aria-expanded="false">Уход за днищем</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="detailing" aria-controls="price-list-panel" aria-expanded="false">Полировка и тонировка</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="audio" aria-controls="price-list-panel" aria-expanded="false">Автозвук и электрика</button>
+        <button class="price-tab" type="button" role="tab" aria-selected="false" data-price-category="tires" aria-controls="price-list-panel" aria-expanded="false">Шиномонтаж</button>
       </div>
       <div class="price-list" id="price-list-panel" aria-live="polite" hidden>
         <div class="price-list-heading"><span>Наименование работы</span><span>Стоимость</span></div>
@@ -222,9 +226,24 @@
           <p class="eyebrow">DETROIT / ЭКСПРЕСС-СЕРВИС</p>
           <h2 id="express-service-title">ОБ ЭКСПРЕСС-СЕРВИСЕ<br>И ТЕХОБСЛУЖИВАНИИ</h2>
           <p>Время — самый ценный ресурс в современном ритме жизни. Долгие ожидания автомобиля из-за планового сервиса нарушают планы и доставляют максимум дискомфорта.</p>
-          <p>Поэтому наш экспресс-сервис выстроен так, чтобы вернуть вашу машину на дорогу максимально быстро. Мы оперативно проводим регламентное ТО, аппаратную замену тормозной жидкости и обновление масел в двигателе и трансмиссии (АКПП, МКПП) по строгим технологическим картам.</p>
-          <p>В рамках одного короткого визита вы закрываете все базовые потребности автомобиля: от быстрого шиномонтажа и обслуживания кондиционеров до точной компьютерной диагностики и мойки.</p>
+          <p>В Detroit можно обратиться за ремонтом автомобиля, помощью автоэлектрика, установкой автозвука и шиномонтажом. Объём и стоимость работ согласуем до обслуживания.</p>
+          <p>Для ухода за автомобилем доступны комплексная двух- и трёхфазная мойка, мойка днища на подъёмнике, антикоррозийная обработка, полировка и тонировка.</p>
           <button class="express-service-button" type="button" data-modal>Задать вопрос мастеру <span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section section" id="reviews" aria-labelledby="reviews-title">
+      <div class="reviews-layout">
+        <div class="reviews-copy">
+          <p class="eyebrow">Яндекс Карты</p>
+          <h2 id="reviews-title">Отзывы о Detroit.</h2>
+          <p class="section-intro">Читайте отзывы об автосервисе Detroit и делитесь своим опытом на Яндекс Картах.</p>
+          <a class="btn btn-red" href="https://yandex.ru/maps/org/detroit/65903624092/reviews/" target="_blank" rel="noopener">Все отзывы на Яндекс Картах</a>
+        </div>
+        <div class="reviews-widget">
+          <iframe title="Отзывы клиентов Detroit на Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/65903624092" loading="lazy"></iframe>
+          <a class="reviews-source" href="https://yandex.ru/maps/org/detroit/65903624092/reviews/" target="_blank" rel="noopener">Detroit · Отзывы на Яндекс Картах</a>
         </div>
       </div>
     </section>
@@ -276,7 +295,7 @@
       <p class="success-message" role="status" hidden>Спасибо! Заявка заполнена. Подключите обработчик формы для отправки.</p>
     </form>
   </div>
-  <script src="script.js?v=addd25616810a331"></script>
-  <script src="motion.js?v=468f34857deadda9"></script>
+  <script src="script.js?v=81d66962adc911a9"></script>
+  <script src="motion.js?v=2051ce3189d3e61e"></script>
 </body>
 </html>
