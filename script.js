@@ -10,13 +10,28 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
 }));
 
 const modal = document.getElementById('callback-modal');
-const openModal = () => { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); };
-const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); };
+let lastFocus;
+const openModal = () => {
+  lastFocus=document.activeElement; modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden'; modal.querySelector('input')?.focus({preventScroll:true});
+};
+const closeModal = () => {
+  if(!modal.classList.contains('open'))return;
+  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';lastFocus?.focus({preventScroll:true});
+};
 document.querySelectorAll('[data-modal]').forEach(button => button.addEventListener('click', openModal));
 document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', closeModal));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { closeModal(); nav?.classList.remove('open'); menuButton?.setAttribute('aria-expanded','false'); }
+  if(event.key==='Tab'&&modal.classList.contains('open')){
+    const focusable=[...modal.querySelectorAll('button,input,select,a[href]')].filter(el=>!el.disabled);
+    if(event.shiftKey&&document.activeElement===focusable[0]){event.preventDefault();focusable.at(-1)?.focus()}
+    else if(!event.shiftKey&&document.activeElement===focusable.at(-1)){event.preventDefault();focusable[0]?.focus()}
+  }
+});
 
-const phoneInput = document.querySelector('input[name="phone"]');
+const phoneInput = document.querySelector('#callback-form input[name="phone"]');
 phoneInput?.addEventListener('input', () => {
   const digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
   phoneInput.value = digits ? '+' + digits : '';
@@ -143,7 +158,17 @@ document.getElementById('callback-form')?.addEventListener('submit', event => {
     }
   };
 
-  tabs.forEach(tab => tab.addEventListener('click', () => render(tab.dataset.priceCategory)));
+  tabs.forEach((tab,i) => {
+    tab.addEventListener('click', () => render(tab.dataset.priceCategory));
+    tab.addEventListener('keydown', e => {
+      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+      e.preventDefault(); const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+tabs.length)%tabs.length;
+      tabs[next].focus(); render(tabs[next].dataset.priceCategory);
+    });
+  });
+  const cardCategories={detailing:'wash',tires:'tires',welding:'welding'};
+  Object.entries(cardCategories).forEach(([card,key])=>document.querySelector('.service-card--'+card+' a')?.addEventListener('click',()=>render(key)));
+  render('to');
 })();
 
 

@@ -2,10 +2,10 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Detroit: шиномонтаж, замена масла, ремонт тормозной системы и обслуживание автомобиля.">
   <title>Detroit</title>
-  <meta name="detroit-release" content="17a59b2e11cdcd57c055">
+  <meta name="detroit-release" content="32cdd18d79f0f1b3b1bd">
   <link rel="canonical" href="https://ilovesus228-tech.github.io/Detroit/">
   <style>html.startup-lock,html.startup-lock body{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important}</style>
   <script>
@@ -24,14 +24,14 @@
         document.addEventListener('DOMContentLoaded', () => window.scrollTo({top:0,left:0,behavior:'instant'}), {once:true});
       }
       root.classList.add('startup-lock');
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro-playing');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('cinema-start');
       // Fail open even if either downloaded script never runs.
       window.detroitStartupSafety = setTimeout(() => {
         root.classList.remove('startup-lock','intro-playing','startup-ready','motion-enabled','hero-entered');
         document.querySelectorAll('[data-startup-inert]').forEach(el => {el.inert=false;el.removeAttribute('data-startup-inert');});
-        document.getElementById('detroit-intro')?.remove();
+        root.classList.remove('cinema-start','cinema-ready');
         if (window.detroitForceTop) window.scrollTo({top:0,left:0,behavior:'instant'});
-      }, 13500);
+      }, 8500);
     })();
   </script>
 
@@ -88,15 +88,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=ff8507d7a7174083">
+  <link rel="preload" as="image" href="assets/hero-detroit.jpg?v=e776f160e4ca5515" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=38521318e4841eb8">
 </head>
 <body>
-  <div class="detroit-intro" id="detroit-intro" aria-hidden="true">
-    <div class="detroit-intro__stage">
-      <div class="detroit-intro__word" aria-hidden="true"><span style="--i:0"><b>D</b></span><span style="--i:1"><b>e</b></span><span style="--i:2"><b>t</b></span><span style="--i:3"><b>r</b></span><span style="--i:4"><b>o</b></span><span style="--i:5"><b>i</b></span><span style="--i:6"><b>t</b></span></div>
-      <div class="detroit-intro__line"></div>
-    </div>
-  </div>
 
   <div class="sticky-nav" id="sticky-nav" aria-hidden="true">
     <a class="brand sticky-brand" href="#top" aria-label="Detroit — на главную">
@@ -108,7 +103,7 @@
       <a href="#contacts">Контакты</a>
     </nav>
     <a class="sticky-phone" href="tel:+79179850606">+7 917 985 06 06</a>
-    <button class="sticky-call" type="button" data-modal>Позвонить</button>
+    <a class="sticky-call" href="tel:+79179850606">Позвонить</a>
   </div>
 
   <main class="site-shell">
@@ -117,7 +112,7 @@
       <a class="brand" href="#top" aria-label="Detroit — на главную">
         <span class="brand-mark">Detroit</span><img class="verification-icon" src="assets/verification-badge.webp?v=98ada993e52d8128" alt="Верифицировано">
       </a>
-      <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+      <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
       <nav class="nav" id="main-nav">
         <a href="#services">Услуги</a>
         <a href="#prices">Цены</a>
@@ -129,46 +124,48 @@
     </header>
 
     <section class="hero" id="top">
-      <div class="grid-lines" aria-hidden="true"></div>
+      <div class="hero-scene" aria-hidden="true">
+        <div class="scene-photo"><img class="scene-image" src="assets/hero-detroit.jpg?v=e776f160e4ca5515" alt="" fetchpriority="high" decoding="async" width="1672" height="941"></div>
+        <div class="scene-car"></div><div class="scene-headlights"></div><div class="scene-vignette"></div>
+      </div>
       <div class="hero-copy">
-        <p class="eyebrow">DETROIT / ЭКСПРЕСС-СЕРВИС</p>
-        <h1><span class="hero-motion-line">КОМПЛЕКСНОЕ</span><br><span class="hero-motion-line">ОБСЛУЖИВАНИЕ</span><br><span class="hero-motion-line"><em>ЗА 60 МИНУТ</em></span></h1>
-        <p class="hero-description">Экспресс-замена масла, ремонт тормозной системы,<br>заправка кондиционеров, шиномонтаж<br>и озонирование салона.<br>Запчасти в наличии!</p>
+        <p class="eyebrow"><span class="live-dot"></span> Автосервис · Саратов</p>
+        <h1>Сервис без<br>лишних<br><em>ожиданий.</em></h1>
+        <p class="hero-description"><strong>Комплексное обслуживание за 60 минут*</strong><br>Замена масла, тормозная система, кондиционеры, шиномонтаж и уход за автомобилем.</p>
         <div class="hero-actions">
-          <button class="btn btn-red" data-modal>Записаться сейчас</button>
-          <a class="btn btn-grey" href="#contacts">Запись на консультацию <span>›</span></a>
+          <button class="btn btn-red" data-modal>Записаться на сервис</button>
+          <a class="btn btn-grey" href="#prices">Посмотреть цены <span>↓</span></a>
         </div>
-        <p class="fineprint">*Время зависит от<br> количества выбранных работ</p>
+        <p class="fineprint">*Время зависит от количества выбранных работ.</p>
       </div>
-
-      <div class="hero-art" aria-label="Автомобильный двигатель">
-        <img class="engine-photo" src="assets/engine-user.webp?v=0946f4a532b36e7a" fetchpriority="high" decoding="async" alt="Крупный план автомобильного двигателя">
-      </div>
-<div class="rating">
-        <div class="stars">★ <span>4,9</span></div>
-        <div class="rating-source"><img class="rating-logo" src="assets/yandex-good-place.png?v=33af83abff69d745" alt="Яндекс" /> Хорошее место</div>
+      <div class="hero-bottom">
+        <div class="rating">
+          <span class="rating-star" aria-hidden="true">★</span><strong>4,9</strong><span>Хорошее место<br><small>Яндекс Карты</small></span>
+        </div>
+        <div class="hero-hours"><span class="live-dot"></span><span>Ежедневно<br><b>10:00 — 22:00</b></span></div>
+        <a class="hero-scroll" href="#services">К услугам <span>↓</span></a>
       </div>
     </section>
 
     </div>
 
     <section class="services section" id="services">
-      <div class="section-heading"><p class="eyebrow">УСЛУГИ СЕРВИСА</p></div>
+      <div class="section-heading"><p class="eyebrow">Услуги Detroit</p><h2>Всё для вашего<br>автомобиля.</h2><p class="section-intro">От ухода за кузовом до профессионального обслуживания.</p></div>
       <div class="service-grid">
         <article class="service-card service-card--detailing">
           <span class="service-number">Уход за авто</span>
           <div class="service-card-copy"><h3>Детейлинг</h3><p>Полировка кузова<br>Химчистка салона<br>Защитные покрытия</p><a href="#prices">Все услуги <span>›</span></a></div>
-          <img src="assets/detailing.webp?v=cc2107d4dfd2e3d1" alt="Профессиональный набор для детейлинга автомобиля">
+          <img fetchpriority="low" decoding="sync" src="assets/premium-detailing.jpg?v=26678eba2dc0df97" alt="Мастер полирует кузов автомобиля">
         </article>
         <article class="service-card service-card--tires">
           <span class="service-number">Колёса и диски</span>
           <div class="service-card-copy"><h3>Шиномонтаж</h3><p>Монтаж и балансировка<br>Ремонт проколов<br>Сезонная замена шин</p><a href="#prices">Все услуги <span>›</span></a></div>
-          <img src="assets/tire-service.webp?v=a7ffcae16ca33281" alt="Современный станок для шиномонтажа с колесом">
+          <img fetchpriority="low" decoding="sync" src="assets/premium-tires.jpg?v=0c44a9dbd9225954" alt="Шина и диск на шиномонтажном станке">
         </article>
         <article class="service-card service-card--welding">
           <span class="service-number">Ремонт деталей</span>
           <div class="service-card-copy"><h3>Сварочные работы</h3><p>Сварка металлических деталей<br>Ремонт и восстановление<br>Работа с прочными соединениями</p><a href="#prices">Все услуги <span>›</span></a></div>
-          <img src="assets/welding.webp?v=a910f17ac52fca94" alt="Мастер выполняет сварочные работы">
+          <img fetchpriority="low" decoding="sync" src="assets/premium-welding.jpg?v=1cb21053a75a97d7" alt="Мастер сваривает металлическую автомобильную деталь">
         </article>
       </div>
     </section>
@@ -199,11 +196,11 @@
         <h2>Перезвоним за 10 минут — запись подтвердим</h2>
         <p>Укажите номер, и мы свяжемся с вами</p>
       </div>
-      <img class="callback-product" src="assets/battery-callback.webp?v=7530207d55af6ecd" alt="Автомобильный аккумулятор">
+      <img fetchpriority="low" decoding="sync" class="callback-product" src="assets/battery-callback.webp?v=7530207d55af6ecd" alt="Автомобильный аккумулятор">
       <form class="callback-banner-form" id="inline-callback-form">
-        <label class="visually-hidden" for="inline-phone">Ваш номер телефона</label>
+        <label class="field-label" for="inline-phone">Ваш номер телефона</label>
         <input id="inline-phone" name="phone" type="tel" placeholder="Ваш номер телефона" required>
-        <label class="visually-hidden" for="inline-question">Ваш вопрос</label>
+        <label class="field-label" for="inline-question">Ваш вопрос</label>
         <select id="inline-question" name="question" required>
           <option value="" selected disabled>Ваш вопрос</option>
           <option>Записаться на обслуживание</option>
@@ -212,13 +209,13 @@
         </select>
         <label class="consent-line"><input type="checkbox" required><span>Я даю согласие на обработку своих персональных данных и подтверждаю, что ознакомлен с политикой обработки персональных данных</span></label>
         <button type="submit">Записаться на сервис</button>
-        <p class="callback-form-success" hidden>Спасибо! Мы скоро свяжемся с вами.</p>
+        <p class="callback-form-success" role="status" hidden>Демонстрационная форма. Подключение отправки требуется перед запуском.</p>
       </form>
     </section>
 
     <section class="express-service" id="express-service" aria-labelledby="express-service-title">
       <div class="express-service-image">
-        <img src="assets/express-service-car.webp?v=5db4d6a213ea4b8a" alt="Серебристый автомобиль в студии с профессиональным освещением">
+        <img fetchpriority="low" decoding="sync" src="assets/premium-service.jpg?v=11f3f205e315168e" alt="Мастер осматривает двигатель автомобиля">
       </div>
       <div class="express-service-content">
         <div class="express-service-copy">
@@ -234,8 +231,8 @@
 
     <section class="location-section" id="contacts">
       <div class="location-inner">
-        <div class="location-heading">
-          <p>Не нашли что искали? Свяжитесь с<br>нами удобным для Вас способом!</p>
+        <div class="location-title"><p class="eyebrow">Контакты</p><h2>Ждём вас в Detroit.</h2></div><div class="location-heading">
+          <p>Свяжитесь с нами удобным способом — поможем подобрать услугу.</p>
           <div class="location-contacts"><a href="tel:+79179850606">+7 917 985 06 06</a></div>
           <button class="location-book" type="button" data-modal>Записаться</button>
           <a class="location-max" href="https://max.ru/" target="_blank" rel="noopener">Написать в MAX <span>›</span></a>
@@ -267,7 +264,7 @@
     </section>
   </main>
 
-  <div class="modal" id="callback-modal" aria-hidden="true">
+  <div class="modal" id="callback-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Обратный звонок">
     <div class="modal-backdrop" data-close></div>
     <form class="modal-dialog" id="callback-form">
       <button type="button" class="modal-close" aria-label="Закрыть" data-close>×</button>
@@ -276,10 +273,10 @@
       <label>Телефон<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></label>
       <button class="btn btn-red" type="submit">Отправить заявку</button>
       <p class="form-note">Демо-форма: подключите отправку к своей CRM или Telegram.</p>
-      <p class="success-message" hidden>Спасибо! Заявка заполнена. Подключите обработчик формы для отправки.</p>
+      <p class="success-message" role="status" hidden>Спасибо! Заявка заполнена. Подключите обработчик формы для отправки.</p>
     </form>
   </div>
-  <script src="script.js?v=9b5f982d0bd90bfa"></script>
-  <script src="motion.js?v=549b6f4df227b6bf"></script>
+  <script src="script.js?v=addd25616810a331"></script>
+  <script src="motion.js?v=468f34857deadda9"></script>
 </body>
 </html>
