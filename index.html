@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Detroit: шиномонтаж, замена масла, ремонт тормозной системы и обслуживание автомобиля.">
   <title>Detroit</title>
+  <meta name="detroit-release" content="17a59b2e11cdcd57c055">
+  <link rel="canonical" href="https://ilovesus228-tech.github.io/Detroit/">
   <style>html.startup-lock,html.startup-lock body{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important}</style>
   <script>
     (() => {
@@ -33,10 +35,60 @@
     })();
   </script>
 
+  <script>
+    // On the first visit (and in browsers without service workers), verify the
+    // HTML release directly. A private, temporary query bypasses stale caches.
+    (() => {
+      if (!/^https?:$/.test(location.protocol)) return;
+      const build = document.querySelector('meta[name="detroit-release"]').content;
+      const page = new URL(location.href);
+      const retry = page.searchParams.has('_detroit_update');
+      if (retry) {
+        page.searchParams.delete('_detroit_update');
+        try { history.replaceState(history.state, '', page.href); } catch (_) {}
+      }
+      const controlledAtEntry = !!navigator.serviceWorker?.controller;
+      const unique = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      let checking = false, interacted = false;
+      // Do not interrupt a visitor who has started interacting with the page.
+      window.addEventListener('pointerdown', () => { interacted = true; }, {once:true, passive:true});
+      window.addEventListener('keydown', () => { interacted = true; }, {once:true});
+      window.addEventListener('input', () => { interacted = true; }, {once:true});
+      const checkRelease = async (restored = false) => {
+        if (checking || retry || (!restored && controlledAtEntry)) return;
+        checking = true;
+        const abort = new AbortController();
+        const timeout = setTimeout(() => abort.abort(), 4000);
+        try {
+          const check = new URL('index.html', page);
+          check.searchParams.set('_detroit_check', unique());
+          const res = await fetch(check.href, {cache:'no-store', credentials:'same-origin', signal:abort.signal});
+          if (!res.ok) return;
+          const text = await res.text();
+          const current = new DOMParser().parseFromString(text, 'text/html').querySelector('meta[name="detroit-release"]')?.content;
+          if (!current || !/^[a-f0-9]{20}$/.test(current) || current === build || interacted) return;
+          const next = new URL(location.href);
+          next.searchParams.set('_detroit_update', current + '-' + unique());
+          // replace() keeps the stale document out of the Back history; only one automatic retry.
+          location.replace(next.href);
+        } catch (_) {
+          // A slow connection, unsupported API or failed check must never block the site.
+        } finally { clearTimeout(timeout); checking = false; }
+      };
+      checkRelease();
+      window.addEventListener('pageshow', event => { if (event.persisted) checkRelease(true); });
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}).catch(() => {});
+        }, {once:true});
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=ff8507d7a7174083">
 </head>
 <body>
   <div class="detroit-intro" id="detroit-intro" aria-hidden="true">
@@ -48,7 +100,7 @@
 
   <div class="sticky-nav" id="sticky-nav" aria-hidden="true">
     <a class="brand sticky-brand" href="#top" aria-label="Detroit — на главную">
-      <span class="brand-mark">Detroit</span><img class="verification-icon" src="assets/verification-badge.webp" alt="Верифицировано">
+      <span class="brand-mark">Detroit</span><img class="verification-icon" src="assets/verification-badge.webp?v=98ada993e52d8128" alt="Верифицировано">
     </a>
     <nav class="sticky-links" aria-label="Быстрая навигация">
       <a href="#services">Услуги</a>
@@ -63,7 +115,7 @@
     <div class="hero-stage">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Detroit — на главную">
-        <span class="brand-mark">Detroit</span><img class="verification-icon" src="assets/verification-badge.webp" alt="Верифицировано">
+        <span class="brand-mark">Detroit</span><img class="verification-icon" src="assets/verification-badge.webp?v=98ada993e52d8128" alt="Верифицировано">
       </a>
       <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav" id="main-nav">
@@ -90,11 +142,11 @@
       </div>
 
       <div class="hero-art" aria-label="Автомобильный двигатель">
-        <img class="engine-photo" src="assets/engine-user.webp" fetchpriority="high" decoding="async" alt="Крупный план автомобильного двигателя">
+        <img class="engine-photo" src="assets/engine-user.webp?v=0946f4a532b36e7a" fetchpriority="high" decoding="async" alt="Крупный план автомобильного двигателя">
       </div>
 <div class="rating">
         <div class="stars">★ <span>4,9</span></div>
-        <div class="rating-source"><img class="rating-logo" src="assets/yandex-good-place.png" alt="Яндекс" /> Хорошее место</div>
+        <div class="rating-source"><img class="rating-logo" src="assets/yandex-good-place.png?v=33af83abff69d745" alt="Яндекс" /> Хорошее место</div>
       </div>
     </section>
 
@@ -106,17 +158,17 @@
         <article class="service-card service-card--detailing">
           <span class="service-number">Уход за авто</span>
           <div class="service-card-copy"><h3>Детейлинг</h3><p>Полировка кузова<br>Химчистка салона<br>Защитные покрытия</p><a href="#prices">Все услуги <span>›</span></a></div>
-          <img src="assets/detailing.webp" alt="Профессиональный набор для детейлинга автомобиля">
+          <img src="assets/detailing.webp?v=cc2107d4dfd2e3d1" alt="Профессиональный набор для детейлинга автомобиля">
         </article>
         <article class="service-card service-card--tires">
           <span class="service-number">Колёса и диски</span>
           <div class="service-card-copy"><h3>Шиномонтаж</h3><p>Монтаж и балансировка<br>Ремонт проколов<br>Сезонная замена шин</p><a href="#prices">Все услуги <span>›</span></a></div>
-          <img src="assets/tire-service.webp" alt="Современный станок для шиномонтажа с колесом">
+          <img src="assets/tire-service.webp?v=a7ffcae16ca33281" alt="Современный станок для шиномонтажа с колесом">
         </article>
         <article class="service-card service-card--welding">
           <span class="service-number">Ремонт деталей</span>
           <div class="service-card-copy"><h3>Сварочные работы</h3><p>Сварка металлических деталей<br>Ремонт и восстановление<br>Работа с прочными соединениями</p><a href="#prices">Все услуги <span>›</span></a></div>
-          <img src="assets/welding.webp" alt="Мастер выполняет сварочные работы">
+          <img src="assets/welding.webp?v=a910f17ac52fca94" alt="Мастер выполняет сварочные работы">
         </article>
       </div>
     </section>
@@ -147,7 +199,7 @@
         <h2>Перезвоним за 10 минут — запись подтвердим</h2>
         <p>Укажите номер, и мы свяжемся с вами</p>
       </div>
-      <img class="callback-product" src="assets/battery-callback.webp" alt="Автомобильный аккумулятор">
+      <img class="callback-product" src="assets/battery-callback.webp?v=7530207d55af6ecd" alt="Автомобильный аккумулятор">
       <form class="callback-banner-form" id="inline-callback-form">
         <label class="visually-hidden" for="inline-phone">Ваш номер телефона</label>
         <input id="inline-phone" name="phone" type="tel" placeholder="Ваш номер телефона" required>
@@ -166,7 +218,7 @@
 
     <section class="express-service" id="express-service" aria-labelledby="express-service-title">
       <div class="express-service-image">
-        <img src="assets/express-service-car.webp" alt="Серебристый автомобиль в студии с профессиональным освещением">
+        <img src="assets/express-service-car.webp?v=5db4d6a213ea4b8a" alt="Серебристый автомобиль в студии с профессиональным освещением">
       </div>
       <div class="express-service-content">
         <div class="express-service-copy">
@@ -227,7 +279,7 @@
       <p class="success-message" hidden>Спасибо! Заявка заполнена. Подключите обработчик формы для отправки.</p>
     </form>
   </div>
-  <script src="script.js?v=20"></script>
-  <script src="motion.js?v=20"></script>
+  <script src="script.js?v=9b5f982d0bd90bfa"></script>
+  <script src="motion.js?v=549b6f4df227b6bf"></script>
 </body>
 </html>
