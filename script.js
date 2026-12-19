@@ -90,7 +90,10 @@ document.getElementById('callback-form')?.addEventListener('submit', event => {
     ['detailing', 'Тонировка автомобиля', 'от 1 000 ₽', 'Тонировка · 1 шт.'],
     ['wash', 'Трёхфазная комплексная мойка', '2 200 ₽', 'Мойка · 1 шт.', 'Влажная чистка салона, уборка пылесосом, очистка всех стёкол, нанесение кварца, чернение резины.'],
     ['audio', 'Установка автозвука, автоэлектрик', '1 000 ₽', 'Автозвук · 1 шт.'],
-    ['tires', 'Шиномонтаж R12–R22', '1 000 ₽', 'Шиномонтаж', 'Размеры: R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22.']
+    ['tires', 'Шиномонтаж R12–R22', '1 000 ₽', 'Шиномонтаж', 'Размеры: R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22.'],
+    ['documents', 'Помощь с оформлением автомобиля', 'Уточнить', 'Документы на автомобиль'],
+    ['documents', 'Помощь с автострахованием', 'Уточнить', 'Страхование автомобиля'],
+    ['documents', 'Помощь с прохождением техосмотра', 'Уточнить', 'Технический осмотр']
   ];
   const prices = Object.fromEntries(tabs.map(tab => {
     const key = tab.dataset.priceCategory;
@@ -155,7 +158,7 @@ document.getElementById('callback-form')?.addEventListener('submit', event => {
       tabs[next].focus(); render(tabs[next].dataset.priceCategory);
     });
   });
-  const cardCategories={detailing:'all',tires:'tires',repair:'all'};
+  const cardCategories={detailing:'all',tires:'tires',repair:'all',documents:'documents'};
   Object.entries(cardCategories).forEach(([card,key])=>document.querySelector('.service-card--'+card+' a')?.addEventListener('click',()=>render(key)));
   render('all');
 })();
