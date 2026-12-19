@@ -657,3 +657,11 @@ body{font-family:Montserrat,Arial,sans-serif;letter-spacing:-.02em}
 }
 @keyframes detroit-ambient{from{opacity:0}to{opacity:.92}}
 @media(prefers-reduced-motion:reduce) and (max-width:900px) and (orientation:portrait){.cinema-start .hero-cinematic::before,.cinema-start .hero .hero-scene::after{animation:none!important;opacity:.92!important}}
+
+/* V36 — fit the full car across narrow portrait screens without changing desktop. */
+@media (max-width:900px) and (orientation:portrait){
+ .hero .hero-scene,.cinema-ready .hero .hero-scene{
+  width:min(max(100vw,calc(var(--portrait-height)*1.7768)),190vw);
+  top:54%;
+ }
+}
