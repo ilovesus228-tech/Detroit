@@ -606,3 +606,35 @@ body{font-family:Montserrat,Arial,sans-serif;letter-spacing:-.02em}
 @media(max-width:540px){.hero-copy .hero-description{font-size:15px}.hero-copy h1{font-size:clamp(31px,8.5vw,45px)}.cinema-word{font-size:clamp(53px,16vw,84px)}}
 @media(max-height:540px) and (orientation:landscape){.cinema-title{top:5%}.cinema-word{font-size:clamp(42px,8.8vh,64px)}.cinema-tag{font-size:9px}.hero-cinematic{--stage-height:max(285px,calc(100svh - var(--cinema-header-height)))}.hero .hero-scene{width:min(100%,calc(var(--stage-height)*2.05));top:56%}.cinema-scroll{bottom:8px;padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){.cinema-start .cinema-scroll{opacity:1!important;animation:none!important;transform:translateX(-50%)!important}}
+
+/* V34 — ElitDeteil's portrait canvas and close-up framing, with Detroit's photo.
+   The desktop composition is deliberately untouched. All image layers share the
+   exact same oversized 1672:941 plate, equivalent to centered object-fit:cover. */
+@media (max-width:900px) and (orientation:portrait){
+ .hero-stage .topbar{position:absolute;inset:0 0 auto;z-index:10}
+ .hero-cinematic{
+  --portrait-height:max(560px,100vh);
+  --portrait-height:max(560px,100svh);
+  --portrait-height:max(560px,100dvh);
+  --stage-height:var(--portrait-height);
+  height:var(--portrait-height);
+  min-height:560px;
+ }
+ /* The original reference covers the entire upright viewport. Detroit's lamp
+    shape is slightly different; the close-up cap keeps its inner LED tips visible. */
+ .hero .hero-scene,.cinema-ready .hero .hero-scene{
+  width:min(max(100vw,calc(var(--portrait-height)*1.7768)),315vw);
+  max-width:none;
+  top:60%;left:50%;
+  transform:translate(-50%,-50%);
+  aspect-ratio:1672/941;
+ }
+ .cinema-title{width:90%;max-width:460px;left:5%;top:14%;transform:none}
+ .cinema-tag{font-size:clamp(8px,2.1vw,12px);letter-spacing:.24em;margin-bottom:6px}
+ .cinema-word{font-size:clamp(52px,17.4vw,108px);line-height:1;letter-spacing:-.075em}
+ .hero .scene-glow{mask-image:none;-webkit-mask-image:none}
+ .hero-cinematic::after{background:linear-gradient(to bottom,#080e15 0%,#080e15 16%,transparent 41%,transparent 79%,#080e15 100%)}
+ .cinema-scroll{bottom:max(22px,env(safe-area-inset-bottom))}
+}
+
+@media (max-width:540px) and (orientation:portrait){.cookie-banner{bottom:max(10px,env(safe-area-inset-bottom));right:10px;width:calc(100% - 20px);padding:12px;border-radius:10px;font-size:12px;line-height:1.35}.cookie-banner p{margin:5px 0 9px}.cookie-banner>div{gap:7px}.cookie-banner button{min-height:44px;padding:8px;font-size:12px}}
