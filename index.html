@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Detroit: шиномонтаж, замена масла, ремонт тормозной системы и обслуживание автомобиля.">
   <title>Detroit</title>
-  <meta name="detroit-release" content="0ca868bd54cc72c1727a">
+  <meta name="detroit-release" content="5b2519ce6f1ef0f69f85">
   <link rel="canonical" href="https://ilovesus228-tech.github.io/Detroit/">
   <style>html.startup-lock,html.startup-lock body{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important}</style>
   <script>
@@ -87,9 +87,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="preload" as="image" href="assets/hero-detroit.jpg?v=e776f160e4ca5515" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=786f2fb2d06f1d5f">
+  <link rel="stylesheet" href="style.css?v=86bbf5f1658c26ab">
 </head>
 <body>
 
@@ -126,13 +126,18 @@
     </header>
 
     <section class="hero" id="top">
-      <div class="hero-scene" aria-hidden="true">
+      <div class="hero-cinematic">
+        <div class="hero-scene" aria-hidden="true">
         <div class="scene-photo"><img class="scene-image" src="assets/hero-detroit.jpg?v=e776f160e4ca5515" alt="" fetchpriority="high" decoding="async" width="1672" height="941"></div>
         <div class="scene-car"></div><div class="scene-headlights"></div><div class="scene-vignette"></div>
+        </div>
+        <div class="cinema-title">
+          <div class="cinema-tag"><span>АВТОСЕРВИС · САРАТОВ</span></div>
+          <div class="cinema-word">DETROIT</div>
+        </div>
       </div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> Автосервис · Саратов</p>
-        <h1>Сервис без<br>лишних<br><em>ожиданий.</em></h1>
+        <h1>Сервис без лишних <em>ожиданий.</em></h1>
         <p class="hero-description"><strong>Комплексное обслуживание за 60 минут*</strong><br>Ремонт авто, шиномонтаж, комплексная мойка, полировка и защита кузова.</p>
         <div class="hero-actions">
           <button class="btn btn-red" data-modal>Записаться на сервис</button>
@@ -198,20 +203,14 @@
       <div class="callback-copy">
         
         <h2>Перезвоним за 10 минут — запись подтвердим</h2>
-        <p>Укажите номер, и мы свяжемся с вами</p>
+        <p>Укажите имя и номер телефона, и мы свяжемся с вами</p>
       </div>
       <img fetchpriority="low" decoding="sync" class="callback-product" src="assets/battery-callback.webp?v=7530207d55af6ecd" alt="Автомобильный аккумулятор">
       <form class="callback-banner-form" id="inline-callback-form">
+        <label class="field-label" for="inline-name">Ваше имя</label><input id="inline-name" name="name" autocomplete="given-name" placeholder="Ваше имя" required>
         <label class="field-label" for="inline-phone">Ваш номер телефона</label>
         <input id="inline-phone" name="phone" type="tel" placeholder="Ваш номер телефона" required>
-        <label class="field-label" for="inline-question">Ваш вопрос</label>
-        <select id="inline-question" name="question" required>
-          <option value="" selected disabled>Ваш вопрос</option>
-          <option>Записаться на обслуживание</option>
-          <option>Узнать стоимость работ</option>
-          <option>Задать вопрос мастеру</option>
-        </select>
-        <label class="consent-line"><input type="checkbox" required><span>Я даю согласие на обработку своих персональных данных и подтверждаю, что ознакомлен с политикой обработки персональных данных</span></label>
+<label class="consent-line"><input type="checkbox" name="consent" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика обработки данных</a>.</span></label>
         <button type="submit">Записаться на сервис</button>
         <p class="callback-form-success" role="status" hidden>Демонстрационная форма. Подключение отправки требуется перед запуском.</p>
       </form>
@@ -242,7 +241,7 @@
           <a class="btn btn-red" href="https://yandex.ru/maps/org/detroit/65903624092/reviews/" target="_blank" rel="noopener">Все отзывы на Яндекс Картах</a>
         </div>
         <div class="reviews-widget">
-          <iframe title="Отзывы клиентов Detroit на Яндекс Картах" src="https://yandex.ru/maps-reviews-widget/65903624092?comments" loading="lazy"></iframe>
+          <iframe title="Отзывы клиентов Detroit на Яндекс Картах" data-src="https://yandex.ru/maps-reviews-widget/65903624092?comments" loading="lazy"></iframe>
           <a class="reviews-source" href="https://yandex.ru/maps/org/detroit/65903624092/reviews/" target="_blank" rel="noopener">Detroit · Отзывы на Яндекс Картах</a>
         </div>
       </div>
@@ -263,7 +262,7 @@
             <div class="address-line"><span class="address-icon">◷</span><p>пн-вс:<br>с 10:00 до 22:00</p></div>
             <a class="route-link" href="https://yandex.ru/maps/?rtext=~51.571038,45.968231&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут <span>➤</span></a>
           </div>
-          <div class="location-map" aria-label="Карта расположения Detroit в Саратове"><iframe title="Detroit на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?z=18&amp;ol=biz&amp;oid=65903624092" allowfullscreen loading="lazy"></iframe><a href="https://yandex.ru/maps/org/detroit/65903624092/" target="_blank" rel="noopener" class="map-open">⌖ Detroit на Яндекс Картах</a></div>
+          <div class="location-map" aria-label="Карта расположения Detroit в Саратове"><iframe title="Detroit на Яндекс Картах" data-src="https://yandex.ru/map-widget/v1/?z=18&amp;ol=biz&amp;oid=65903624092" allowfullscreen loading="lazy"></iframe><a href="https://yandex.ru/maps/org/detroit/65903624092/" target="_blank" rel="noopener" class="map-open">⌖ Detroit на Яндекс Картах</a></div>
         </div>
       </div>
       <footer class="location-footer">
@@ -278,7 +277,7 @@
           </div>
           <span class="footer-legal">Правовая информация</span>
         </div>
-        <p class="footer-disclaimer">Информация, размещённая на сайте, носит исключительно рекламно-информационный характер и не является публичной офертой, определяемой положениями статьи 437 Гражданского кодекса Российской Федерации.</p>
+        <div class="legal-footer"><a href="privacy.html">Политика обработки персональных данных</a><a href="consent.html">Согласие на обработку персональных данных</a><button type="button" id="cookie-settings">Настройки cookie</button><p>Исполнитель: [наименование] · ИНН: [ИНН] · ОГРН/ОГРНИП: [номер] · Адрес регистрации: [адрес] · Email: [email]</p></div><p class="footer-disclaimer">Информация, размещённая на сайте, носит исключительно рекламно-информационный характер и не является публичной офертой, определяемой положениями статьи 437 Гражданского кодекса Российской Федерации.</p>
       </footer>
     </section>
   </main>
@@ -290,12 +289,14 @@
       <p class="eyebrow">ОБРАТНЫЙ ЗВОНОК</p><h2>Оставьте заявку</h2>
       <label>Ваше имя<input name="name" type="text" placeholder="Как к вам обращаться" required></label>
       <label>Телефон<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></label>
+      <label class="consent-line"><input type="checkbox" name="consent" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика обработки данных</a>.</span></label>
       <button class="btn btn-red" type="submit">Отправить заявку</button>
-      <p class="form-note">Демо-форма: подключите отправку к своей CRM или Telegram.</p>
+      <p class="form-note">Онлайн-заявки пока не подключены. Позвоните нам.</p>
       <p class="success-message" role="status" hidden>Спасибо! Заявка заполнена. Подключите обработчик формы для отправки.</p>
     </form>
   </div>
-  <script src="script.js?v=81d66962adc911a9"></script>
-  <script src="motion.js?v=2051ce3189d3e61e"></script>
+<aside id="cookie-banner" class="cookie-banner" aria-label="Настройки конфиденциальности" hidden><strong>Ваши настройки конфиденциальности</strong><p>С вашего разрешения подключаем Яндекс Метрику, карту и отзывы Яндекса. Без согласия сайт продолжит работать. <a href="privacy.html">Подробнее</a></p><div><button type="button" id="cookie-accept">Принять</button><button type="button" id="cookie-reject">Отклонить</button></div></aside>
+  <script src="script.js?v=30364b14407c6c66"></script>
+  <script src="motion.js?v=bb3d2049373bd7d9"></script>
 </body>
 </html>

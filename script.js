@@ -40,7 +40,7 @@ document.getElementById('callback-form')?.addEventListener('submit', event => {
   event.preventDefault();
   const success = event.currentTarget.querySelector('.success-message');
   success.hidden = false;
-  event.currentTarget.reset();
+  success.textContent = "Онлайн-заявки пока недоступны. Позвоните +7 917 985 06 06.";
 });
 
 
@@ -167,10 +167,43 @@ document.getElementById('inline-callback-form')?.addEventListener('submit', even
   const form = event.currentTarget;
   const success = form.querySelector('.callback-form-success');
   success.hidden = false;
-  form.reset();
+  success.textContent = "Онлайн-заявки пока недоступны. Позвоните +7 917 985 06 06.";
 });
 const inlinePhone = document.getElementById('inline-phone');
 inlinePhone?.addEventListener('input', () => {
   const digits = inlinePhone.value.replace(/\D/g, '').slice(0, 11);
   inlinePhone.value = digits ? '+' + digits : '';
 });
+
+// Analytics: insert the actual counter ID before launch. Never send form values.
+(() => {
+ const counterId = 0;
+ const key = 'detroit-cookie-v1';
+ const banner = document.getElementById('cookie-banner');
+ let choice = null, started = false;
+ try { choice = localStorage.getItem(key); } catch (_) {}
+ function goal(name) { if (choice === 'yes' && started && typeof window.ym === 'function') window.ym(counterId,'reachGoal',name); }
+ function enable() {
+   document.querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src; });
+   if (!counterId || started) return;
+   started = true;
+   window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
+   window.ym.l = Date.now();
+   const tag = document.createElement('script'); tag.async = true; tag.src = 'https://mc.yandex.ru/metrika/tag.js'; document.head.append(tag);
+   window.ym(counterId,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+ }
+ function save(value) {
+   const previous = choice; choice = value;
+   try { localStorage.setItem(key,value); } catch (_) {}
+   banner.hidden = true;
+   if(value === 'yes') enable();
+   else if(previous === 'yes') { document.querySelectorAll('iframe[data-src]').forEach(f => f.removeAttribute('src')); if(started) { window.ym(counterId,'destruct'); started=false; } location.reload(); }
+ }
+ document.getElementById('cookie-accept').onclick = () => save('yes');
+ document.getElementById('cookie-reject').onclick = () => save('no');
+ document.getElementById('cookie-settings').onclick = () => { banner.hidden=false; };
+ if(choice === 'yes') enable(); else if(choice !== 'no') banner.hidden=false;
+ document.addEventListener('click', e => { const a=e.target.closest('a,button'); if(!a)return; if(a.matches('a[href^="tel:"]'))goal('phone_click'); else if(a.matches('a[href*="max.ru"]'))goal('max_click'); else if(a.matches('a[href*="t.me/"]'))goal('telegram_click'); else if(a.matches('[data-modal]'))goal('callback_open'); });
+ // Call this only after the Russian backend confirms a successful submission.
+ window.detroitLeadSuccess = () => goal('lead_success');
+})();

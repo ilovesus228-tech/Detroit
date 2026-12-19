@@ -59,10 +59,10 @@
       if(unlocked||!locked())return;
       if(!ready||reduced.matches){finish();return}
       // A genuine dark pause, then the separate light/car/environment layers.
-      await wait(180);
+      await wait(0);
       if(unlocked||!locked())return;
       root.classList.add('cinema-ready');
-      timer=setTimeout(finish,3550);
+      timer=setTimeout(finish,3300);
     }).catch(showAll);
     document.addEventListener('focusin',event=>{const el=event.target.closest?.('.motion-reveal');if(el)reveal(el)});
     window.addEventListener('pageshow',event=>{if(event.persisted){elements.forEach(reveal);showAll()}});
