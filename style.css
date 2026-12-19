@@ -638,3 +638,22 @@ body{font-family:Montserrat,Arial,sans-serif;letter-spacing:-.02em}
 }
 
 @media (max-width:540px) and (orientation:portrait){.cookie-banner{bottom:max(10px,env(safe-area-inset-bottom));right:10px;width:calc(100% - 20px);padding:12px;border-radius:10px;font-size:12px;line-height:1.35}.cookie-banner p{margin:5px 0 9px}.cookie-banner>div{gap:7px}.cookie-banner button{min-height:44px;padding:8px;font-size:12px}}
+
+/* V35 — keep the portrait close-up but show more of the headlights and workshop.
+   The ambient light appears only at the background reveal, never in the dark intro. */
+@media (max-width:900px) and (orientation:portrait){
+ .hero .hero-scene,.cinema-ready .hero .hero-scene{
+  width:min(max(100vw,calc(var(--portrait-height)*1.7768)),260vw);
+  top:57%;
+ }
+ .hero-cinematic::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.92;background:radial-gradient(ellipse 86% 45% at 50% 45%,#17354b 0%,#102839 33%,#0b1824 66%,#080e15 100%)}
+ .cinema-start .hero-cinematic::before{opacity:0}
+ .cinema-ready .hero-cinematic::before{animation:detroit-ambient .65s cubic-bezier(.22,1,.36,1) 1.45s both}
+ .hero .scene-photo{mask-image:linear-gradient(to bottom,transparent 0%,#000 15%,#000 84%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 15%,#000 84%,transparent 100%)}
+ .hero .hero-scene::after{background:none}
+ .cinema-start .hero .hero-scene::after{opacity:0}
+ .cinema-ready .hero .hero-scene::after{animation:detroit-ambient .42s cubic-bezier(.22,1,.36,1) 1.45s both}
+ .hero-cinematic::after{background:linear-gradient(to bottom,#080e15 0%,#080e15 6%,transparent 32%,transparent 79%,#080e15 100%)}
+}
+@keyframes detroit-ambient{from{opacity:0}to{opacity:.92}}
+@media(prefers-reduced-motion:reduce) and (max-width:900px) and (orientation:portrait){.cinema-start .hero-cinematic::before,.cinema-start .hero .hero-scene::after{animation:none!important;opacity:.92!important}}
