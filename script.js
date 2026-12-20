@@ -9,35 +9,19 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
   menuButton?.setAttribute('aria-expanded', 'false');
 }));
 
-const modal = document.getElementById('callback-modal');
-let lastFocus;
-const openModal = () => {
-  lastFocus=document.activeElement; modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden'; modal.querySelector('input')?.focus({preventScroll:true});
-};
-const closeModal = () => {
-  if(!modal.classList.contains('open'))return;
-  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
-  document.body.style.overflow='';lastFocus?.focus({preventScroll:true});
-};
-document.querySelectorAll('[data-modal]').forEach(button => button.addEventListener('click', openModal));
-document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', closeModal));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { closeModal(); nav?.classList.remove('open'); menuButton?.setAttribute('aria-expanded','false'); }
-  if(event.key==='Tab'&&modal.classList.contains('open')){
-    const focusable=[...modal.querySelectorAll('button,input,select,a[href]')].filter(el=>!el.disabled);
-    if(event.shiftKey&&document.activeElement===focusable[0]){event.preventDefault();focusable.at(-1)?.focus()}
-    else if(!event.shiftKey&&document.activeElement===focusable.at(-1)){event.preventDefault();focusable[0]?.focus()}
+  if(event.key==='Escape'){nav?.classList.remove('open'); menuButton?.setAttribute('aria-expanded','false');}
+});
+
+// Set only to the owner's verified, direct MAX chat/profile link (HTTPS).
+const MAX_CONTACT_URL = '';
+try {
+  const url = new URL(MAX_CONTACT_URL);
+  if (url.protocol==='https:' && url.hostname==='max.ru' && url.pathname!=='/' && !url.username && !url.password) {
+    document.documentElement.classList.add('has-max-contact');
+    document.querySelectorAll('[data-max-link]').forEach(a=>{a.href=url.href;a.hidden=false;});
   }
-});
-
-const phoneInput = document.querySelector('#callback-form input[name="phone"]');
-phoneInput?.addEventListener('input', () => {
-  const digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
-  phoneInput.value = digits ? '+' + digits : '';
-});
-
-
+} catch (_) {}
 
 // Show the compact white navigation after the original header scrolls out.
 (() => {
@@ -159,13 +143,7 @@ phoneInput?.addEventListener('input', () => {
 })();
 
 
-const inlinePhone = document.getElementById('inline-phone');
-inlinePhone?.addEventListener('input', () => {
-  const digits = inlinePhone.value.replace(/\D/g, '').slice(0, 11);
-  inlinePhone.value = digits ? '+' + digits : '';
-});
-
-// V38: consent per purpose; previous broad choices are not reused.
+// V39: independent privacy choices; previous broad choices are not reused.
 (() => {
  const counterId = 0; // set only after operator approves analytics
  const key = 'detroit-cookie-v2';
@@ -193,35 +171,6 @@ inlinePhone?.addEventListener('input', () => {
  document.getElementById('cookie-reject').onclick=()=>save(false,false);
  document.getElementById('cookie-settings').onclick=show;
  if(choice)apply();else show();
- document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;if(a.matches('a[href^="tel:"]'))goal('phone_click');else if(a.matches('a[href*="max.ru"]'))goal('max_click');else if(a.matches('a[href*="t.me/"]'))goal('telegram_click');else if(a.matches('[data-modal]'))goal('callback_open');});
- window.detroitLeadSuccess=()=>goal('lead_success');
+ document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;if(a.matches('a[href^="tel:"]'))goal('phone_click');else if(a.matches('a[href*="max.ru"]'))goal('max_click');else if(a.matches('a[href*="t.me/"]'))goal('telegram_click');});
 })();
 
-// V38: no form data leaves the page unless explicitly activated and server-ready.
-(() => {
- const forms=[...document.querySelectorAll('#callback-form,#inline-callback-form')];
- let version=null;
- const statusOf=form=>form.querySelector('[role="status"]');
- for(const form of forms){
-   form.addEventListener('submit',async e=>{
-     e.preventDefault(); const status=statusOf(form);
-     if(!version || !form.reportValidity() || !form.elements.consent.checked)return;
-     const submit=form.querySelector('button[type="submit"]');
-     const data={name:form.elements.name.value.trim(),phone:form.elements.phone.value,consent:true,consentVersion:version,source:form.id};
-     submit.disabled=true; status.hidden=false; status.textContent='Отправляем заявку…';
-     try{
-       const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);
-       let res;try{res=await fetch('api/lead',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify(data),signal:controller.signal})}finally{clearTimeout(timeout)}
-       const result=await res.json(); if(!res.ok||result.ok!==true)throw new Error('Rejected');
-       form.reset();status.textContent='Заявка принята. Мы свяжемся с вами.';window.detroitLeadSuccess?.();
-     }catch(_){status.textContent='Не удалось подтвердить отправку. Позвоните +7 917 985 06 06.';}
-     finally{submit.disabled=false;}
-   });
- }
- if(document.querySelector('meta[name="detroit-leads"]')?.content!=='enabled')return;
- fetch('api/status',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(cfg=>{
-   if(cfg?.enabled!==true||!/^([a-f0-9]{64})$/.test(cfg.consentVersion))return;
-   version=cfg.consentVersion;
-   for(const form of forms){form.querySelectorAll('input,button[type="submit"]').forEach(el=>el.disabled=false);form.querySelector('[data-lead-note]').hidden=true;}
- }).catch(()=>{});
-})();
