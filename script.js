@@ -13,13 +13,13 @@ document.addEventListener('keydown', event => {
   if(event.key==='Escape'){nav?.classList.remove('open'); menuButton?.setAttribute('aria-expanded','false');}
 });
 
-// Set only to the owner's verified, direct MAX chat/profile link (HTTPS).
+// Optional: replace the public MAX homepage with the owner's verified direct chat link.
 const MAX_CONTACT_URL = '';
 try {
   const url = new URL(MAX_CONTACT_URL);
   if (url.protocol==='https:' && url.hostname==='max.ru' && url.pathname!=='/' && !url.username && !url.password) {
     document.documentElement.classList.add('has-max-contact');
-    document.querySelectorAll('[data-max-link]').forEach(a=>{a.href=url.href;a.hidden=false;});
+    document.querySelectorAll('[data-max-link]').forEach(a=>{a.href=url.href;a.hidden=false;a.textContent='Написать в MAX';});
   }
 } catch (_) {}
 
