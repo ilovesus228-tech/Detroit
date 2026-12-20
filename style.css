@@ -1,3 +1,4 @@
+@font-face{font-family:Montserrat;src:url('assets/fonts/Montserrat-variable.ttf?v=0f7b311b2f3279e4') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 :root {
   color-scheme: dark; --page:#0a1018; --surface:#111b26; --surface-2:#162332; --line:#28384a;
   --text:#f4f7fb; --muted:#a9b5c5; --accent:#8dd3ff; --accent-strong:#58b7ee;
@@ -680,3 +681,6 @@ body{font-family:Montserrat,Arial,sans-serif;letter-spacing:-.02em}
 .price-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:820px){.service-card--documents{grid-template-columns:1fr;gap:22px;padding:24px 20px}.service-card--documents a{width:100%}.price-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:540px){.price-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.price-tab:last-child{grid-column:1/-1}.documents-list li{padding-block:14px}.documents-list li::before{top:21px}}
+
+/* V38 — independent privacy choices and disabled-by-default lead forms. */
+.cookie-choice{display:flex;align-items:center;gap:9px;min-height:36px;font-size:13px;margin:3px 0}.cookie-choice input{width:17px;height:17px;accent-color:#91c7ee;flex:none}.cookie-banner>div{margin-top:12px}.form-policy{font-size:12px;line-height:1.4;margin:0 0 7px}.form-policy a,.form-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}.callback-banner-form input:disabled,.modal-dialog input:disabled{opacity:.65}.callback-banner-form button:disabled,.modal-dialog button[type=submit]:disabled{opacity:.6;cursor:not-allowed}.callback-banner-form .form-note{font-size:12px;margin:0;line-height:1.4}

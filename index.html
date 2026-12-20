@@ -2,10 +2,12 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Detroit: шиномонтаж, замена масла, ремонт тормозной системы и обслуживание автомобиля.">
   <title>Detroit</title>
-  <meta name="detroit-release" content="041f4e8a29a4dc1a8877">
+  <meta name="detroit-leads" content="disabled">
+  <meta name="detroit-release" content="3b11ddc689d03e51a819">
   <link rel="canonical" href="https://ilovesus228-tech.github.io/Detroit/">
   <style>html.startup-lock,html.startup-lock body{overflow:hidden!important;overscroll-behavior:none!important;scroll-behavior:auto!important}</style>
   <script>
@@ -85,11 +87,8 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="preload" as="image" href="assets/hero-detroit.jpg?v=e776f160e4ca5515" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=ad3f32504b74b5dd">
+  <link rel="stylesheet" href="style.css?v=8dce89857517d578">
 </head>
 <body>
 
@@ -218,16 +217,18 @@
       <div class="callback-copy">
         
         <h2>Перезвоним за 10 минут — запись подтвердим</h2>
-        <p>Укажите имя и номер телефона, и мы свяжемся с вами</p>
+        <p>Свяжитесь с нами, чтобы подтвердить запись.</p>
       </div>
       <img fetchpriority="low" decoding="sync" class="callback-product" src="assets/battery-callback.webp?v=7530207d55af6ecd" alt="Автомобильный аккумулятор">
-      <form class="callback-banner-form" id="inline-callback-form">
-        <label class="field-label" for="inline-name">Ваше имя</label><input id="inline-name" name="name" autocomplete="given-name" placeholder="Ваше имя" required>
+      <form class="callback-banner-form" id="inline-callback-form" method="post" action="api/lead">
+        <label class="field-label" for="inline-name">Ваше имя</label><input disabled id="inline-name" name="name" autocomplete="given-name" placeholder="Ваше имя" required>
         <label class="field-label" for="inline-phone">Ваш номер телефона</label>
-        <input id="inline-phone" name="phone" type="tel" placeholder="Ваш номер телефона" required>
-<label class="consent-line"><input type="checkbox" name="consent" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика обработки данных</a>.</span></label>
-        <button type="submit">Записаться на сервис</button>
-        <p class="callback-form-success" role="status" hidden>Демонстрационная форма. Подключение отправки требуется перед запуском.</p>
+        <input disabled id="inline-phone" name="phone" type="tel" placeholder="Ваш номер телефона" required>
+<label class="consent-line"><input disabled type="checkbox" name="consent" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> для обратного звонка.</span></label>
+        <p class="form-policy"><a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных</a></p>
+        <button disabled type="submit">Записаться на сервис</button>
+        <p class="form-note" data-lead-note>Онлайн-заявки пока недоступны. <a href="tel:+79179850606">Позвоните нам</a>.</p>
+        <p class="callback-form-success" role="status" hidden></p>
       </form>
     </section>
 
@@ -299,19 +300,26 @@
 
   <div class="modal" id="callback-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Обратный звонок">
     <div class="modal-backdrop" data-close></div>
-    <form class="modal-dialog" id="callback-form">
+    <form class="modal-dialog" id="callback-form" method="post" action="api/lead">
       <button type="button" class="modal-close" aria-label="Закрыть" data-close>×</button>
       <p class="eyebrow">ОБРАТНЫЙ ЗВОНОК</p><h2>Оставьте заявку</h2>
-      <label>Ваше имя<input name="name" type="text" placeholder="Как к вам обращаться" required></label>
-      <label>Телефон<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></label>
-      <label class="consent-line"><input type="checkbox" name="consent" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика обработки данных</a>.</span></label>
-      <button class="btn btn-red" type="submit">Отправить заявку</button>
-      <p class="form-note">Онлайн-заявки пока не подключены. Позвоните нам.</p>
-      <p class="success-message" role="status" hidden>Спасибо! Заявка заполнена. Подключите обработчик формы для отправки.</p>
+      <label>Ваше имя<input disabled name="name" type="text" placeholder="Как к вам обращаться" required></label>
+      <label>Телефон<input disabled name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></label>
+      <label class="consent-line"><input disabled type="checkbox" name="consent" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a> для обратного звонка.</span></label>
+      <p class="form-policy"><a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных</a></p>
+      <button disabled class="btn btn-red" type="submit">Отправить заявку</button>
+      <p class="form-note" data-lead-note>Онлайн-заявки пока недоступны. <a href="tel:+79179850606">Позвоните нам</a>.</p>
+      <p class="success-message" role="status" hidden></p>
     </form>
   </div>
-<aside id="cookie-banner" class="cookie-banner" aria-label="Настройки конфиденциальности" hidden><strong>Ваши настройки конфиденциальности</strong><p>С вашего разрешения подключаем Яндекс Метрику, карту и отзывы Яндекса. Без согласия сайт продолжит работать. <a href="privacy.html">Подробнее</a></p><div><button type="button" id="cookie-accept">Принять</button><button type="button" id="cookie-reject">Отклонить</button></div></aside>
-  <script src="script.js?v=b4e7f368ec0f75d4"></script>
+<aside id="cookie-banner" class="cookie-banner" aria-label="Настройки конфиденциальности" hidden>
+  <strong>Настройки конфиденциальности</strong>
+  <p>Необязательные сервисы включаются только с вашего разрешения. <a href="privacy.html">Подробнее</a></p>
+  <label class="cookie-choice"><input id="cookie-maps" type="checkbox"> Карта и отзывы Яндекса</label>
+  <label class="cookie-choice"><input id="cookie-analytics" type="checkbox"> Аналитика посещений (Яндекс Метрика)</label>
+  <div><button type="button" id="cookie-save">Сохранить</button><button type="button" id="cookie-reject">Отклонить все</button></div>
+</aside>
+  <script src="script.js?v=72352d3bcf6090d0"></script>
   <script src="motion.js?v=595e19b05c8f1097"></script>
 </body>
 </html>

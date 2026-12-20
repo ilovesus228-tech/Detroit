@@ -36,12 +36,7 @@ phoneInput?.addEventListener('input', () => {
   const digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
   phoneInput.value = digits ? '+' + digits : '';
 });
-document.getElementById('callback-form')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const success = event.currentTarget.querySelector('.success-message');
-  success.hidden = false;
-  success.textContent = "Онлайн-заявки пока недоступны. Позвоните +7 917 985 06 06.";
-});
+
 
 
 // Show the compact white navigation after the original header scrolls out.
@@ -164,49 +159,69 @@ document.getElementById('callback-form')?.addEventListener('submit', event => {
 })();
 
 
-// Inline callback form demo interaction. Connect this handler to the service CRM/backend before launch.
-document.getElementById('inline-callback-form')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const success = form.querySelector('.callback-form-success');
-  success.hidden = false;
-  success.textContent = "Онлайн-заявки пока недоступны. Позвоните +7 917 985 06 06.";
-});
 const inlinePhone = document.getElementById('inline-phone');
 inlinePhone?.addEventListener('input', () => {
   const digits = inlinePhone.value.replace(/\D/g, '').slice(0, 11);
   inlinePhone.value = digits ? '+' + digits : '';
 });
 
-// Analytics: insert the actual counter ID before launch. Never send form values.
+// V38: consent per purpose; previous broad choices are not reused.
 (() => {
- const counterId = 0;
- const key = 'detroit-cookie-v1';
+ const counterId = 0; // set only after operator approves analytics
+ const key = 'detroit-cookie-v2';
  const banner = document.getElementById('cookie-banner');
- let choice = null, started = false;
- try { choice = localStorage.getItem(key); } catch (_) {}
- function goal(name) { if (choice === 'yes' && started && typeof window.ym === 'function') window.ym(counterId,'reachGoal',name); }
- function enable() {
-   document.querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src; });
-   if (!counterId || started) return;
-   started = true;
-   window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
-   window.ym.l = Date.now();
-   const tag = document.createElement('script'); tag.async = true; tag.src = 'https://mc.yandex.ru/metrika/tag.js'; document.head.append(tag);
-   window.ym(counterId,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+ const maps = document.getElementById('cookie-maps');
+ const analytics = document.getElementById('cookie-analytics');
+ let choice = null, started = false, tag;
+ try { const saved=JSON.parse(localStorage.getItem(key)); if(saved?.version===2 && typeof saved.maps==='boolean' && typeof saved.analytics==='boolean') choice=saved; } catch (_) {}
+ try { localStorage.removeItem('detroit-cookie-v1'); } catch (_) {}
+ function goal(name) { if(choice?.analytics && started && typeof window.ym==='function') window.ym(counterId,'reachGoal',name); }
+ function apply() {
+   document.querySelectorAll('iframe[data-src]').forEach(f=>{if(choice?.maps) {if(!f.hasAttribute('src')) f.src=f.dataset.src;} else f.removeAttribute('src');});
+   if(!choice?.analytics || !counterId || started) return;
+   started=true;
+   window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};
+   window.ym.l=Date.now();
+   tag=document.createElement('script'); tag.async=true; tag.src='https://mc.yandex.ru/metrika/tag.js'; document.head.append(tag);
+   window.ym(counterId,'init',{clickmap:false,trackLinks:false,accurateTrackBounce:true,webvisor:false});
  }
- function save(value) {
-   const previous = choice; choice = value;
-   try { localStorage.setItem(key,value); } catch (_) {}
-   banner.hidden = true;
-   if(value === 'yes') enable();
-   else if(previous === 'yes') { document.querySelectorAll('iframe[data-src]').forEach(f => f.removeAttribute('src')); if(started) { window.ym(counterId,'destruct'); started=false; } location.reload(); }
+ if(!counterId){analytics.disabled=true;analytics.closest('label').append(' — пока недоступна');}
+ function show(){maps.checked=!!choice?.maps;analytics.checked=!!counterId&&!!choice?.analytics;banner.hidden=false;}
+ function save(m,a){const revoke=started&&!a;choice={version:2,maps:m,analytics:a,changedAt:new Date().toISOString()};try{localStorage.setItem(key,JSON.stringify(choice))}catch(_){}banner.hidden=true;
+   if(revoke){try{window.ym?.(counterId,'destruct')}catch(_){}tag?.remove();started=false;apply();location.reload();return;}apply();}
+ document.getElementById('cookie-save').onclick=()=>save(maps.checked,!!counterId&&analytics.checked);
+ document.getElementById('cookie-reject').onclick=()=>save(false,false);
+ document.getElementById('cookie-settings').onclick=show;
+ if(choice)apply();else show();
+ document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;if(a.matches('a[href^="tel:"]'))goal('phone_click');else if(a.matches('a[href*="max.ru"]'))goal('max_click');else if(a.matches('a[href*="t.me/"]'))goal('telegram_click');else if(a.matches('[data-modal]'))goal('callback_open');});
+ window.detroitLeadSuccess=()=>goal('lead_success');
+})();
+
+// V38: no form data leaves the page unless explicitly activated and server-ready.
+(() => {
+ const forms=[...document.querySelectorAll('#callback-form,#inline-callback-form')];
+ let version=null;
+ const statusOf=form=>form.querySelector('[role="status"]');
+ for(const form of forms){
+   form.addEventListener('submit',async e=>{
+     e.preventDefault(); const status=statusOf(form);
+     if(!version || !form.reportValidity() || !form.elements.consent.checked)return;
+     const submit=form.querySelector('button[type="submit"]');
+     const data={name:form.elements.name.value.trim(),phone:form.elements.phone.value,consent:true,consentVersion:version,source:form.id};
+     submit.disabled=true; status.hidden=false; status.textContent='Отправляем заявку…';
+     try{
+       const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);
+       let res;try{res=await fetch('api/lead',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify(data),signal:controller.signal})}finally{clearTimeout(timeout)}
+       const result=await res.json(); if(!res.ok||result.ok!==true)throw new Error('Rejected');
+       form.reset();status.textContent='Заявка принята. Мы свяжемся с вами.';window.detroitLeadSuccess?.();
+     }catch(_){status.textContent='Не удалось подтвердить отправку. Позвоните +7 917 985 06 06.';}
+     finally{submit.disabled=false;}
+   });
  }
- document.getElementById('cookie-accept').onclick = () => save('yes');
- document.getElementById('cookie-reject').onclick = () => save('no');
- document.getElementById('cookie-settings').onclick = () => { banner.hidden=false; };
- if(choice === 'yes') enable(); else if(choice !== 'no') banner.hidden=false;
- document.addEventListener('click', e => { const a=e.target.closest('a,button'); if(!a)return; if(a.matches('a[href^="tel:"]'))goal('phone_click'); else if(a.matches('a[href*="max.ru"]'))goal('max_click'); else if(a.matches('a[href*="t.me/"]'))goal('telegram_click'); else if(a.matches('[data-modal]'))goal('callback_open'); });
- // Call this only after the Russian backend confirms a successful submission.
- window.detroitLeadSuccess = () => goal('lead_success');
+ if(document.querySelector('meta[name="detroit-leads"]')?.content!=='enabled')return;
+ fetch('api/status',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(cfg=>{
+   if(cfg?.enabled!==true||!/^([a-f0-9]{64})$/.test(cfg.consentVersion))return;
+   version=cfg.consentVersion;
+   for(const form of forms){form.querySelectorAll('input,button[type="submit"]').forEach(el=>el.disabled=false);form.querySelector('[data-lead-note]').hidden=true;}
+ }).catch(()=>{});
 })();
